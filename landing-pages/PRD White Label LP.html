@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD — Landing Page White Label · Housemap</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  :root {
+    --slide-w: 1920px;
+    --slide-h: 1080px;
+    --ink: #1A1C1B;
+    --mint: #0DFF99;
+    --mint-dim: rgba(13,255,153,.12);
+    --muted: #838A88;
+    --subtle: #BEC4C2;
+    --surface: #F0F5F3;
+    --white: #FFFFFF;
+  }
+  body { margin:0; background:#111; }
+  deck-stage { --deck-bg:#111413; }
+
+  /* ── Shared slide base ── */
+  section {
+    width: var(--slide-w); height: var(--slide-h);
+    font-family: var(--hm-font-sans);
+    color: var(--ink);
+    padding: 80px 120px;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    background: var(--white);
+  }
+
+  /* ── Helpers ── */
+  .bar { width:40px; height:4px; background:var(--mint); margin-bottom:20px; }
+  .bar-dark { background:var(--mint); }
+  .eyebrow { font:700 12px/1 var(--hm-font-sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .slide-title { font:700 52px/1.1 var(--hm-font-sans); color:var(--ink); margin:0 0 24px; }
+  .slide-title em { font-style:normal; color:var(--hm-green-500); }
+  .slide-subtitle { font:400 22px/1.5 var(--hm-font-sans); color:var(--muted); max-width:900px; margin:0 0 48px; }
+  .dark { background:var(--ink); color:var(--white); }
+  .dark .slide-title { color:var(--white); }
+  .dark .slide-title em { color:var(--mint); }
+  .dark .slide-subtitle { color:rgba(255,255,255,.6); }
+  .dark .eyebrow { color:rgba(255,255,255,.4); }
+  .dark .muted-text { color:rgba(255,255,255,.5); }
+
+  .tag { display:inline-block; font:700 11px/1 var(--hm-font-sans); letter-spacing:.08em; text-transform:uppercase; padding:6px 14px; border:1px solid; margin-right:8px; margin-bottom:8px; }
+  .tag-mint { border-color:var(--mint); color:var(--hm-green-500); background:var(--mint-dim); }
+  .tag-gray { border-color:var(--subtle); color:var(--muted); }
+  .tag-pink { border-color:var(--hm-pink-200); color:var(--hm-pink-400); background:rgba(237,43,87,.06); }
+
+  /* ── Cards grid ── */
+  .cards-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; flex:1; align-content:start; }
+  .card { background:var(--surface); padding:40px 36px; display:flex; flex-direction:column; gap:16px; }
+  .dark .card { background:rgba(255,255,255,.06); }
+  .card-icon { width:56px; height:56px; background:var(--mint-dim); display:grid; place-items:center; }
+  .card-icon svg { width:28px; height:28px; }
+  .card h3 { font:700 22px/1.3 var(--hm-font-sans); margin:0; }
+  .card p { font:400 15px/1.6 var(--hm-font-sans); color:var(--muted); margin:0; }
+  .dark .card h3 { color:var(--white); }
+  .dark .card p { color:rgba(255,255,255,.5); }
+
+  /* ── Table ── */
+  .spec-table { width:100%; border-collapse:collapse; font:400 15px/1.6 var(--hm-font-sans); }
+  .spec-table th { text-align:left; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:12px 16px; border-bottom:2px solid var(--ink); }
+  .spec-table td { padding:14px 16px; border-bottom:1px solid var(--surface); vertical-align:top; }
+  .spec-table tr:last-child td { border-bottom:none; }
+  .dark .spec-table th { color:rgba(255,255,255,.4); border-bottom-color:rgba(255,255,255,.15); }
+  .dark .spec-table td { border-bottom-color:rgba(255,255,255,.08); color:rgba(255,255,255,.8); }
+
+  /* ── Section label row ── */
+  .section-label { font:700 13px/1 var(--hm-font-sans); letter-spacing:.1em; text-transform:uppercase; color:var(--mint); margin-bottom:6px; }
+
+  /* ── Two-col layout ── */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:64px; flex:1; }
+  .two-col-wide { display:grid; grid-template-columns:1.2fr .8fr; gap:64px; flex:1; }
+
+  /* ── Numbered list ── */
+  .num-list { list-style:none; padding:0; margin:0; counter-reset:nl; }
+  .num-list li { counter-increment:nl; display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--surface); font:400 16px/1.5 var(--hm-font-sans); }
+  .dark .num-list li { border-bottom-color:rgba(255,255,255,.08); }
+  .num-list li::before { content:counter(nl,decimal-leading-zero); font:700 14px/1 var(--hm-font-sans); color:var(--mint); min-width:28px; padding-top:3px; }
+
+  /* ── Flow diagram ── */
+  .flow { display:flex; align-items:center; gap:0; flex:1; align-self:center; }
+  .flow-step { flex:1; padding:28px 24px; background:var(--surface); text-align:center; position:relative; }
+  .dark .flow-step { background:rgba(255,255,255,.06); }
+  .flow-step h4 { font:700 16px/1.3 var(--hm-font-sans); margin:0 0 8px; }
+  .flow-step p { font:400 13px/1.5 var(--hm-font-sans); color:var(--muted); margin:0; }
+  .dark .flow-step p { color:rgba(255,255,255,.4); }
+  .flow-arrow { width:40px; text-align:center; color:var(--subtle); font-size:20px; flex-shrink:0; }
+  .dark .flow-arrow { color:rgba(255,255,255,.2); }
+  .flow-step.active { background:var(--mint-dim); outline:2px solid var(--mint); }
+  .flow-step.active h4 { color:var(--hm-green-500); }
+  .dark .flow-step.active h4 { color:var(--mint); }
+
+  /* ── Context comparison ── */
+  .ctx-col { display:flex; flex-direction:column; gap:16px; padding:32px; background:var(--surface); }
+  .dark .ctx-col { background:rgba(255,255,255,.05); }
+  .ctx-col h3 { font:700 26px/1.2 var(--hm-font-sans); margin:0; display:flex; align-items:center; gap:12px; }
+  .ctx-col h3 svg { width:32px; height:32px; color:var(--mint); }
+  .ctx-col .desc { font:400 15px/1.6 var(--hm-font-sans); color:var(--muted); margin:0; }
+  .dark .ctx-col .desc { color:rgba(255,255,255,.5); }
+  .ctx-col ul { list-style:none; padding:0; margin:0; }
+  .ctx-col li { font:400 14px/1.5 var(--hm-font-sans); padding:8px 0; border-bottom:1px solid rgba(0,0,0,.06); display:flex; justify-content:space-between; }
+  .dark .ctx-col li { border-bottom-color:rgba(255,255,255,.06); }
+  .ctx-col li strong { font-weight:700; }
+
+  /* ── Footer badge ── */
+  .slide-footer { position:absolute; bottom:40px; left:120px; right:120px; display:flex; justify-content:space-between; align-items:center; }
+  .slide-footer .logo { height:20px; opacity:.3; }
+  .slide-footer .page-num { font:700 12px/1 var(--hm-font-sans); color:var(--subtle); letter-spacing:.06em; }
+  .dark .slide-footer .page-num { color:rgba(255,255,255,.25); }
+
+  /* ── CTA highlight ── */
+  .cta-box { padding:32px 40px; background:var(--mint-dim); border-left:4px solid var(--mint); margin-top:auto; }
+  .cta-box p { font:600 16px/1.5 var(--hm-font-sans); color:var(--ink); margin:0; }
+  .cta-box code { font:600 14px/1 monospace; color:var(--hm-green-500); background:rgba(13,255,153,.15); padding:3px 8px; }
+  .dark .cta-box { background:rgba(13,255,153,.08); }
+  .dark .cta-box p { color:var(--white); }
+
+  /* ── Onboarding wireframe ── */
+  .wireframe { background:var(--surface); padding:40px; flex:1; display:flex; flex-direction:column; gap:24px; position:relative; }
+  .dark .wireframe { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
+  .wf-row { display:flex; gap:16px; }
+  .wf-field { flex:1; height:48px; background:rgba(0,0,0,.04); border:1px solid var(--subtle); display:flex; align-items:center; padding:0 16px; font:400 14px/1 var(--hm-font-sans); color:var(--muted); }
+  .dark .wf-field { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.12); color:rgba(255,255,255,.4); }
+  .wf-select { position:relative; }
+  .wf-select::after { content:'▾'; position:absolute; right:16px; top:50%; transform:translateY(-50%); color:var(--muted); }
+  .wf-btn { height:48px; background:var(--mint); color:var(--ink); font:700 14px/1 var(--hm-font-sans); letter-spacing:.06em; text-transform:uppercase; border:0; display:flex; align-items:center; justify-content:center; padding:0 32px; cursor:pointer; }
+  .wf-label { font:600 12px/1 var(--hm-font-sans); color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+  .dark .wf-label { color:rgba(255,255,255,.35); }
+
+  .mint-text { color:var(--hm-green-500); }
+  .dark .mint-text { color:var(--mint); }
+</style>
+</head>
+<body>
+
+<deck-stage>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 01 — COVER
+     ════════════════════════════════════════════════════════════════ -->
+<section class="dark" data-screen-label="01 Capa">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div class="bar bar-dark"></div>
+    <div class="eyebrow">PRD complementar · White Label LP</div>
+    <h1 class="slide-title" style="font-size:64px;max-width:1100px">
+      Landing pages para <em>3 contextos</em> de empreendimento.
+    </h1>
+    <p class="slide-subtitle" style="max-width:800px">
+      Prédio, Casa e Loteamento — como a LP white-label Housemap se adapta a cada tipologia, do onboarding ao CTA de compra.
+    </p>
+    <div style="display:flex;gap:12px;margin-top:16px">
+      <span class="tag tag-mint">Prédio</span>
+      <span class="tag tag-mint">Casa</span>
+      <span class="tag tag-mint">Loteamento</span>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-white.svg" class="logo" alt="">
+    <span class="page-num">Housemap · maio 2026</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 02 — CONTEXTO
+     ════════════════════════════════════════════════════════════════ -->
+<section data-screen-label="02 Contexto">
+  <div class="bar"></div>
+  <div class="eyebrow">Contexto do produto</div>
+  <h2 class="slide-title">Por que <em>3 contextos</em>?</h2>
+  <p class="slide-subtitle">
+    Incorporadores brasileiros comercializam tipologias fundamentalmente diferentes. Uma LP genérica não atende às necessidades específicas de cada mercado.
+  </p>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#07995B" stroke-width="1.6"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="9" y1="18" x2="12" y2="18"/></svg></div>
+      <h3>Prédio</h3>
+      <p>Empreendimentos verticais com múltiplas unidades, plantas-tipo, torres e pavimentos. Foco em seleção de andar + planta.</p>
+      <div><span class="tag tag-gray">Apartamentos</span><span class="tag tag-gray">Torres</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#07995B" stroke-width="1.6"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></div>
+      <h3>Casa</h3>
+      <p>Unidade única ou condomínio horizontal. Cada imóvel é individual, com terreno, área construída e projeto arquitetônico próprio.</p>
+      <div><span class="tag tag-gray">Térrea</span><span class="tag tag-gray">Sobrado</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#07995B" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="1" stroke-dasharray="4 3"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
+      <h3>Loteamento</h3>
+      <p>Terrenos infraestruturados para construção. Sem edificação — o comprador recebe o lote e escolhe o projeto.</p>
+      <div><span class="tag tag-gray">Lotes</span><span class="tag tag-gray">Quadras</span></div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-black.svg" class="logo" alt="">
+    <span class="page-num">02</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 03 — FLUXO GERAL
+     ════════════════════════════════════════════════════════════════ -->
+<section class="dark" data-screen-label="03 Fluxo geral">
+  <div class="bar bar-dark"></div>
+  <div class="eyebrow">Jornada do comprador</div>
+  <h2 class="slide-title">LP → Market → <em>Compra</em></h2>
+  <p class="slide-subtitle">
+    Todos os CTAs da landing page direcionam para o fluxo de aquisição Housemap. O usuário inicia a compra no Market.
+  </p>
+  <div class="flow">
+    <div class="flow-step">
+      <h4>Landing page</h4>
+      <p>White-label do incorporador. Apresentação editorial do empreendimento.</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <h4>CTA de compra</h4>
+      <p>Botões "Comprar", "Reservar unidade", "Escolher lote" — conforme contexto.</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step active">
+      <h4>Housemap Market</h4>
+      <p>market-uat.housemap.com.br/e/{slug}. Fluxo de venda completo.</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <h4>Proposta</h4>
+      <p>Seleção de unidade/lote → customização → pagamento → proposta.</p>
+    </div>
+  </div>
+  <div class="cta-box" style="margin-top:40px">
+    <p>URL de destino de todos os CTAs: <code>https://market-uat.housemap.com.br/e/gorges-residence</code></p>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-white.svg" class="logo" alt="">
+    <span class="page-num">03</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 04 — ONBOARDING / CADASTRO
+     ════════════════════════════════════════════════════════════════ -->
+<section data-screen-label="04 Onboarding">
+  <div class="bar"></div>
+  <div class="eyebrow">CMS · Onboarding do empreendimento</div>
+  <h2 class="slide-title">Cadastro com <em>tipo</em> de empreendimento</h2>
+  <p class="slide-subtitle">
+    No primeiro passo do cadastro, o incorporador seleciona a tipologia. Isso define quais seções, campos e vocabulário a LP exibirá.
+  </p>
+  <div class="two-col">
+    <div>
+      <div class="wireframe">
+        <div style="font:700 18px/1 var(--hm-font-sans);color:var(--ink)">Novo empreendimento</div>
+        <div class="wf-label">Nome do empreendimento</div>
+        <div class="wf-field">Gorges Residence</div>
+        <div class="wf-label">Tipo de empreendimento</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <div style="padding:20px 16px;border:2px solid var(--mint);background:var(--mint-dim);text-align:center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#07995B" stroke-width="1.6" style="width:28px;height:28px;margin:0 auto 8px"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            <div style="font:700 14px/1 var(--hm-font-sans);color:var(--hm-green-500)">Prédio</div>
+          </div>
+          <div style="padding:20px 16px;border:1px solid var(--subtle);text-align:center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" style="width:28px;height:28px;margin:0 auto 8px"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg>
+            <div style="font:700 14px/1 var(--hm-font-sans);color:var(--muted)">Casa</div>
+          </div>
+          <div style="padding:20px 16px;border:1px solid var(--subtle);text-align:center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" style="width:28px;height:28px;margin:0 auto 8px"><rect x="2" y="4" width="20" height="16" rx="1" stroke-dasharray="4 3"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            <div style="font:700 14px/1 var(--hm-font-sans);color:var(--muted)">Loteamento</div>
+          </div>
+        </div>
+        <div class="wf-label">Cidade / Estado</div>
+        <div class="wf-row">
+          <div class="wf-field">Balneário Camboriú</div>
+          <div class="wf-field wf-select" style="max-width:120px">SC</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:auto">
+          <div class="wf-btn">Continuar</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <h3 style="font:700 22px/1.3 var(--hm-font-sans);margin:0">Impacto da seleção</h3>
+      <ul class="num-list">
+        <li>Define as <strong>seções disponíveis</strong> na LP (ex.: Plantas vs. Mapa de lotes)</li>
+        <li>Ajusta <strong>vocabulário</strong> dos CTAs: "Comprar apartamento", "Comprar casa", "Escolher lote"</li>
+        <li>Configura os <strong>campos de métricas</strong>: m² construído, m² terreno, nº andares, nº lotes</li>
+        <li>Define a <strong>estrutura de galeria</strong>: ambientes internos vs. fachada vs. implantação</li>
+        <li>Habilita ou oculta seções como <strong>Plantas técnicas</strong>, <strong>Infraestrutura</strong>, <strong>Mapa de quadras</strong></li>
+        <li>Condiciona o <strong>bloco de preço</strong>: "A partir de" vs. "Lotes a partir de" vs. preço fixo</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-black.svg" class="logo" alt="">
+    <span class="page-num">04</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 05 — SEÇÕES POR CONTEXTO
+     ════════════════════════════════════════════════════════════════ -->
+<section data-screen-label="05 Seções por contexto">
+  <div class="bar"></div>
+  <div class="eyebrow">Arquitetura de seções</div>
+  <h2 class="slide-title">Mapa de seções por <em>tipologia</em></h2>
+  <div style="flex:1;overflow:hidden">
+    <table class="spec-table" style="font-size:14px">
+      <thead>
+        <tr>
+          <th style="width:22%">Seção da LP</th>
+          <th style="width:26%">Prédio</th>
+          <th style="width:26%">Casa</th>
+          <th style="width:26%">Loteamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hero</strong></td>
+          <td>Render da fachada + nome do empreendimento + tipologia badge (ex: "2/4 a 3/4")</td>
+          <td>Foto principal + nome + endereço + preço unitário</td>
+          <td>Vista aérea do terreno + nome + "Lotes a partir de R$..."</td>
+        </tr>
+        <tr>
+          <td><strong>Métricas</strong></td>
+          <td>Torres · Andares · Unidades · Plantas-tipo</td>
+          <td>Área construída · Quartos · Suítes · Vagas</td>
+          <td>Área total · Nº lotes · Metragem mín/máx · Infraestrutura</td>
+        </tr>
+        <tr>
+          <td><strong>Sobre</strong></td>
+          <td>Texto editorial do empreendimento, construtora, conceito arquitetônico</td>
+          <td>Texto curatorial do imóvel, arquiteto, acabamentos</td>
+          <td>Conceito do loteamento, infraestrutura entregue, regras de uso</td>
+        </tr>
+        <tr>
+          <td><strong>Galeria</strong></td>
+          <td>Renders + fotos de obra + maquete</td>
+          <td>Fotos reais dos ambientes</td>
+          <td>Fotos aéreas + implantação + infraestrutura</td>
+        </tr>
+        <tr>
+          <td><strong>Plantas / Mapa</strong></td>
+          <td>Plantas-tipo por tipologia (2/4, 3/4) com seletor de andar</td>
+          <td>Planta por pavimento com lista de ambientes</td>
+          <td><strong>Mapa de quadras/lotes</strong> interativo com disponibilidade</td>
+        </tr>
+        <tr>
+          <td><strong>Ambientes / Infra</strong></td>
+          <td>Áreas comuns: piscina, academia, salão, playground</td>
+          <td>Tour pelos cômodos da casa</td>
+          <td>Infraestrutura: asfalto, rede elétrica, esgoto, área verde</td>
+        </tr>
+        <tr>
+          <td><strong>Localização</strong></td>
+          <td colspan="3" style="text-align:center;color:var(--muted)">Compartilhado — mapa + pontos de interesse + endereço</td>
+        </tr>
+        <tr>
+          <td><strong>CTA final</strong></td>
+          <td>Botão "Comprar apartamento" → Market</td>
+          <td>Botão "Comprar esta casa" → Market</td>
+          <td>Botão "Escolher meu lote" → Market</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-black.svg" class="logo" alt="">
+    <span class="page-num">05</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 06 — CONTEXTO: PRÉDIO
+     ════════════════════════════════════════════════════════════════ -->
+<section class="dark" data-screen-label="06 Contexto Prédio">
+  <div class="bar bar-dark"></div>
+  <div class="eyebrow">Contexto 1 de 3</div>
+  <h2 class="slide-title">Prédio — <em>empreendimento vertical</em></h2>
+  <p class="slide-subtitle">
+    Múltiplas unidades, plantas-tipo recorrentes, seleção por andar e orientação solar. O comprador quer comparar tipologias.
+  </p>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h3 style="font:700 20px/1.3 var(--hm-font-sans);color:var(--white);margin:0">Seções específicas</h3>
+      <ul class="num-list">
+        <li><strong>Seletor de tipologia</strong> — tabs por planta-tipo (1/4, 2/4, 3/4) com render e lista de ambientes</li>
+        <li><strong>Grade de andares</strong> — visualização dos pavimentos com status (disponível / reservado / vendido)</li>
+        <li><strong>Áreas comuns</strong> — carrossel com renders de lazer: piscina, academia, coworking, playground</li>
+        <li><strong>Ficha técnica</strong> — construtora, previsão de entrega, registro de incorporação, memorial descritivo</li>
+        <li><strong>Tabela de preços</strong> — faixa por tipologia, com link direto ao Market por planta</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h3 style="font:700 20px/1.3 var(--hm-font-sans);color:var(--white);margin:0">Campos do CMS</h3>
+      <ul class="num-list">
+        <li>Nome do empreendimento + construtora</li>
+        <li>Nº de torres + andares por torre</li>
+        <li>Plantas-tipo (upload SVG/PNG + lista de ambientes + m²)</li>
+        <li>Renders de fachada e áreas comuns</li>
+        <li>Previsão de entrega (mês/ano)</li>
+        <li>Registro de incorporação (nº)</li>
+        <li>Faixa de preço por tipologia</li>
+        <li>Mapa de localização + POIs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cta-box" style="margin-top:32px">
+    <p>CTA principal: <strong>"Comprar apartamento"</strong> · CTA secundário: <strong>"Ver unidades disponíveis"</strong> → <code>market-uat.housemap.com.br/e/{slug}</code></p>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-white.svg" class="logo" alt="">
+    <span class="page-num">06</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 07 — CONTEXTO: CASA
+     ════════════════════════════════════════════════════════════════ -->
+<section class="dark" data-screen-label="07 Contexto Casa">
+  <div class="bar bar-dark"></div>
+  <div class="eyebrow">Contexto 2 de 3</div>
+  <h2 class="slide-title">Casa — <em>unidade individual</em></h2>
+  <p class="slide-subtitle">
+    Cada casa é única. A LP funciona como um editorial imersivo — tom curatorial, fotografia em destaque, percurso ambiente a ambiente.
+  </p>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h3 style="font:700 20px/1.3 var(--hm-font-sans);color:var(--white);margin:0">Seções específicas</h3>
+      <ul class="num-list">
+        <li><strong>Hero editorial</strong> — foto full-bleed + preço único + eyebrow com disponibilidade</li>
+        <li><strong>Plantas por pavimento</strong> — tabs (Térreo / Superior / Cobertura) com SVG e lista de cômodos</li>
+        <li><strong>Tour de ambientes</strong> — seções alternadas foto + texto, 1 por cômodo principal</li>
+        <li><strong>Detalhes técnicos</strong> — automação, acabamentos, sistemas hidráulicos e elétricos</li>
+        <li><strong>Texto curatorial</strong> — bloco editorial assinado, estilo Kobu/Housemap Editorial</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h3 style="font:700 20px/1.3 var(--hm-font-sans);color:var(--white);margin:0">Campos do CMS</h3>
+      <ul class="num-list">
+        <li>Nome do imóvel + endereço completo</li>
+        <li>Área construída + terreno + ano</li>
+        <li>Nº quartos, suítes, vagas</li>
+        <li>Fotos por ambiente (galeria categorizada)</li>
+        <li>Plantas por pavimento (SVG/PNG + ambientes)</li>
+        <li>Texto curatorial (richtext)</li>
+        <li>Lista de acabamentos e diferenciais</li>
+        <li>Preço (valor único ou "consulte")</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cta-box" style="margin-top:32px">
+    <p>CTA principal: <strong>"Comprar esta casa"</strong> · CTA secundário: <strong>"Agendar visita"</strong> → <code>market-uat.housemap.com.br/e/{slug}</code></p>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-white.svg" class="logo" alt="">
+    <span class="page-num">07</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 08 — CONTEXTO: LOTEAMENTO
+     ════════════════════════════════════════════════════════════════ -->
+<section class="dark" data-screen-label="08 Contexto Loteamento">
+  <div class="bar bar-dark"></div>
+  <div class="eyebrow">Contexto 3 de 3</div>
+  <h2 class="slide-title">Loteamento — <em>terrenos infraestruturados</em></h2>
+  <p class="slide-subtitle">
+    Sem edificação entregue. O foco é infraestrutura, implantação e mapa de lotes com disponibilidade em tempo real.
+  </p>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h3 style="font:700 20px/1.3 var(--hm-font-sans);color:var(--white);margin:0">Seções específicas</h3>
+      <ul class="num-list">
+        <li><strong>Hero com vista aérea</strong> — foto drone/render da implantação + "Lotes a partir de R$..."</li>
+        <li><strong>Mapa de quadras interativo</strong> — substitui "Plantas". Grid de lotes com cor por status</li>
+        <li><strong>Infraestrutura entregue</strong> — substitui "Ambientes". Lista: asfalto, rede de água, esgoto, elétrica, fibra</li>
+        <li><strong>Regras de uso do solo</strong> — gabarito máximo, taxa de ocupação, recuos obrigatórios</li>
+        <li><strong>Etapas de entrega</strong> — cronograma de obras de infraestrutura com % concluído</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h3 style="font:700 20px/1.3 var(--hm-font-sans);color:var(--white);margin:0">Campos do CMS</h3>
+      <ul class="num-list">
+        <li>Nome do loteamento + cidade</li>
+        <li>Área total + nº de lotes + nº de quadras</li>
+        <li>Metragem mín e máx por lote</li>
+        <li>Foto aérea / render de implantação</li>
+        <li>Mapa de quadras (SVG interativo ou upload)</li>
+        <li>Lista de infraestrutura entregue</li>
+        <li>Regras urbanísticas (gabarito, recuos, TO, CA)</li>
+        <li>Faixa de preço / m² de lote</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cta-box" style="margin-top:32px">
+    <p>CTA principal: <strong>"Escolher meu lote"</strong> · CTA secundário: <strong>"Ver lotes disponíveis"</strong> → <code>market-uat.housemap.com.br/e/{slug}</code></p>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-white.svg" class="logo" alt="">
+    <span class="page-num">08</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 09 — COMPARATIVO VISUAL
+     ════════════════════════════════════════════════════════════════ -->
+<section data-screen-label="09 Comparativo">
+  <div class="bar"></div>
+  <div class="eyebrow">Resumo comparativo</div>
+  <h2 class="slide-title">Hero e CTA por <em>contexto</em></h2>
+  <div class="cards-3" style="flex:1">
+    <div class="ctx-col">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+        Prédio
+      </h3>
+      <p class="desc">Hero com render de fachada e badge de tipologia</p>
+      <ul>
+        <li>Eyebrow <strong>"Lançamento · 2/4 a 3/4"</strong></li>
+        <li>Título <strong>"Residencial {nome}"</strong></li>
+        <li>Preço <strong>"A partir de R$ 850 mil"</strong></li>
+        <li>CTA <strong>"Comprar apartamento"</strong></li>
+        <li>Nav <strong>Plantas · Torres · Lazer</strong></li>
+      </ul>
+    </div>
+    <div class="ctx-col">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg>
+        Casa
+      </h3>
+      <p class="desc">Hero editorial full-bleed com foto real</p>
+      <ul>
+        <li>Eyebrow <strong>"Disponível · Casa nº 087"</strong></li>
+        <li>Título <strong>"Casa {nome}."</strong></li>
+        <li>Preço <strong>"R$ 4,2 mi"</strong></li>
+        <li>CTA <strong>"Comprar esta casa"</strong></li>
+        <li>Nav <strong>Sobre · Galeria · Plantas</strong></li>
+      </ul>
+    </div>
+    <div class="ctx-col">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="1" stroke-dasharray="4 3"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        Loteamento
+      </h3>
+      <p class="desc">Hero com vista aérea e contagem de lotes</p>
+      <ul>
+        <li>Eyebrow <strong>"Lançamento · 142 lotes"</strong></li>
+        <li>Título <strong>"{nome} Urbanismo"</strong></li>
+        <li>Preço <strong>"Lotes a partir de R$ 180 mil"</strong></li>
+        <li>CTA <strong>"Escolher meu lote"</strong></li>
+        <li>Nav <strong>Implantação · Infra · Lotes</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-black.svg" class="logo" alt="">
+    <span class="page-num">09</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 10 — REGRAS DE CTA
+     ════════════════════════════════════════════════════════════════ -->
+<section data-screen-label="10 Regras CTA">
+  <div class="bar"></div>
+  <div class="eyebrow">Especificação de CTAs</div>
+  <h2 class="slide-title">Todos os CTAs → <em>Market Housemap</em></h2>
+  <p class="slide-subtitle">
+    Nenhum CTA abre formulário na LP. Todos redirecionam para o fluxo de compra no Market, onde o usuário inicia a aquisição.
+  </p>
+  <div style="flex:1;overflow:hidden">
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Posição na LP</th>
+          <th>Label do botão</th>
+          <th>Comportamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nav (header)</strong></td>
+          <td>Varia: "Comprar" / "Reservar" / "Escolher lote"</td>
+          <td>Link externo → <code>market-uat.housemap.com.br/e/{slug}</code>, <code>target="_blank"</code></td>
+        </tr>
+        <tr>
+          <td><strong>Hero (preço)</strong></td>
+          <td>"A partir de R$ X" + botão "Ver opções"</td>
+          <td>Mesmo destino. Passa <code>?ref=hero</code> como UTM</td>
+        </tr>
+        <tr>
+          <td><strong>Plantas / Mapa de lotes</strong></td>
+          <td>"Ver unidades desta planta" / "Ver lotes desta quadra"</td>
+          <td>Mesmo destino + <code>?planta={id}</code> ou <code>?quadra={id}</code></td>
+        </tr>
+        <tr>
+          <td><strong>Sticky bottom bar (mobile)</strong></td>
+          <td>"Comprar" com preço resumido</td>
+          <td>Mesmo destino. Aparece após scroll do hero</td>
+        </tr>
+        <tr>
+          <td><strong>CTA final (seção contato)</strong></td>
+          <td>"Iniciar compra" / "Escolher meu lote"</td>
+          <td>Mesmo destino + <code>?ref=footer</code></td>
+        </tr>
+        <tr>
+          <td><strong>Formulário de contato</strong></td>
+          <td colspan="2" style="color:var(--muted)"><strong>Removido.</strong> Substituído por CTA direto ao Market. Contato via WhatsApp no Market.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cta-box">
+    <p>Decisão de produto: eliminar o formulário da LP em favor do fluxo unificado de compra no Market. Reduz fricção e centraliza leads.</p>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-black.svg" class="logo" alt="">
+    <span class="page-num">10</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 11 — MODELO DE DADOS
+     ════════════════════════════════════════════════════════════════ -->
+<section class="dark" data-screen-label="11 Modelo de dados">
+  <div class="bar bar-dark"></div>
+  <div class="eyebrow">Modelo de dados · CMS</div>
+  <h2 class="slide-title">Campos condicionais por <em>tipo</em></h2>
+  <div style="flex:1;overflow:hidden">
+    <table class="spec-table" style="font-size:13px">
+      <thead>
+        <tr>
+          <th style="width:28%">Campo</th>
+          <th style="width:10%">Tipo</th>
+          <th style="width:8%;text-align:center">🏢</th>
+          <th style="width:8%;text-align:center">🏠</th>
+          <th style="width:8%;text-align:center">📐</th>
+          <th style="width:38%">Notas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>tipo_empreendimento</strong></td><td>enum</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td>predio | casa | loteamento</td></tr>
+        <tr><td><strong>nome</strong></td><td>string</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td>Nome comercial do empreendimento</td></tr>
+        <tr><td><strong>slug</strong></td><td>string</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td>URL no Market: /e/{slug}</td></tr>
+        <tr><td><strong>cidade, uf</strong></td><td>string</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td></td></tr>
+        <tr><td><strong>endereco_completo</strong></td><td>string</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td></td></tr>
+        <tr><td><strong>texto_editorial</strong></td><td>richtext</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td>Seção "Sobre"</td></tr>
+        <tr><td><strong>hero_media</strong></td><td>image</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td>Render, foto ou drone</td></tr>
+        <tr><td><strong>galeria[]</strong></td><td>image[]</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td style="text-align:center">●</td><td>Min 3, max 12</td></tr>
+        <tr><td><strong>n_torres, n_andares</strong></td><td>int</td><td style="text-align:center;color:var(--mint)">●</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td>Somente prédio</td></tr>
+        <tr><td><strong>plantas_tipo[]</strong></td><td>object[]</td><td style="text-align:center;color:var(--mint)">●</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td>{nome, svg, ambientes[], m2}</td></tr>
+        <tr><td><strong>areas_comuns[]</strong></td><td>object[]</td><td style="text-align:center;color:var(--mint)">●</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td>{nome, foto, descricao}</td></tr>
+        <tr><td><strong>pavimentos[]</strong></td><td>object[]</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:var(--mint)">●</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td>{nome, svg, ambientes[]}</td></tr>
+        <tr><td><strong>ambientes_tour[]</strong></td><td>object[]</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:var(--mint)">●</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td>{nome, foto, texto, features[]}</td></tr>
+        <tr><td><strong>acabamentos[]</strong></td><td>string[]</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:var(--mint)">●</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td>Lista de diferenciais técnicos</td></tr>
+        <tr><td><strong>n_lotes, n_quadras</strong></td><td>int</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:var(--mint)">●</td><td>Somente loteamento</td></tr>
+        <tr><td><strong>mapa_quadras</strong></td><td>svg/img</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:var(--mint)">●</td><td>Mapa interativo de lotes</td></tr>
+        <tr><td><strong>infraestrutura[]</strong></td><td>string[]</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:var(--mint)">●</td><td>Itens de infra entregue</td></tr>
+        <tr><td><strong>regras_uso</strong></td><td>object</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:rgba(255,255,255,.15)">—</td><td style="text-align:center;color:var(--mint)">●</td><td>{gabarito, TO, CA, recuos}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-white.svg" class="logo" alt="">
+    <span class="page-num">11</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 12 — ESCOPO EXECUTIVO
+     ════════════════════════════════════════════════════════════════ -->
+<section data-screen-label="12 Escopo executivo">
+  <div class="bar"></div>
+  <div class="eyebrow">Módulo executivo</div>
+  <h2 class="slide-title">Escopo de <em>entrega</em></h2>
+  <p class="slide-subtitle">Fases para aprovação do módulo white-label LP Housemap.</p>
+  <div class="cards-3" style="flex:1">
+    <div class="card" style="border-top:4px solid var(--mint)">
+      <div class="section-label">Fase 1</div>
+      <h3>Template engine</h3>
+      <ul class="num-list" style="font-size:14px">
+        <li>Renderização condicional de seções por <code>tipo_empreendimento</code></li>
+        <li>CSS white-label com variáveis de cor do incorporador</li>
+        <li>3 templates base: Prédio, Casa, Loteamento</li>
+        <li>Responsividade mobile-first</li>
+        <li>CTAs parametrizados → Market</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--hm-green-400)">
+      <div class="section-label">Fase 2</div>
+      <h3>CMS de conteúdo</h3>
+      <ul class="num-list" style="font-size:14px">
+        <li>Onboarding com seleção de tipo</li>
+        <li>Editor de seções (drag & drop)</li>
+        <li>Upload de mídia (galeria, plantas, hero)</li>
+        <li>Editor de texto richtext</li>
+        <li>Preview em tempo real</li>
+        <li>Publicação com domínio customizado</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--hm-green-500)">
+      <div class="section-label">Fase 3</div>
+      <h3>Integração Market</h3>
+      <ul class="num-list" style="font-size:14px">
+        <li>Deep-link por planta / quadra / lote</li>
+        <li>UTM tracking (ref=hero, ref=plantas, etc.)</li>
+        <li>Status em tempo real (vendido/disponível)</li>
+        <li>Sticky bar mobile com preço + CTA</li>
+        <li>Analytics de conversão LP → Market</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-black.svg" class="logo" alt="">
+    <span class="page-num">12</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SLIDE 13 — PRÓXIMOS PASSOS
+     ════════════════════════════════════════════════════════════════ -->
+<section class="dark" data-screen-label="13 Próximos passos">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div class="bar bar-dark"></div>
+    <div class="eyebrow">Aprovação e próximos passos</div>
+    <h2 class="slide-title" style="font-size:56px;max-width:1100px">
+      Aprovar escopo para iniciar <em>execução</em>.
+    </h2>
+    <p class="slide-subtitle" style="max-width:800px">
+      Com a aprovação deste PRD, iniciamos o desenvolvimento do módulo white-label com os 3 contextos de empreendimento. Todos os fluxos de compra convergem para o Market Housemap.
+    </p>
+    <div style="display:flex;gap:24px;margin-top:32px">
+      <div style="padding:24px 32px;background:var(--mint-dim);border-left:4px solid var(--mint);flex:1;max-width:400px">
+        <div style="font:700 14px/1 var(--hm-font-sans);color:var(--mint);margin-bottom:8px">Decisão necessária</div>
+        <div style="font:400 15px/1.5 var(--hm-font-sans);color:rgba(255,255,255,.7)">Aprovação do mapa de seções por contexto e modelo de dados do CMS.</div>
+      </div>
+      <div style="padding:24px 32px;background:rgba(255,255,255,.04);border-left:4px solid rgba(255,255,255,.15);flex:1;max-width:400px">
+        <div style="font:700 14px/1 var(--hm-font-sans);color:rgba(255,255,255,.5);margin-bottom:8px">Entrega estimada</div>
+        <div style="font:400 15px/1.5 var(--hm-font-sans);color:rgba(255,255,255,.7)">Fase 1 (templates): 3 semanas. Fase 2 (CMS): 4 semanas. Fase 3 (integração): 2 semanas.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="assets/logo-mono-white.svg" class="logo" alt="">
+    <span class="page-num">Housemap · maio 2026</span>
+  </div>
+</section>
+
+</deck-stage>
+
+</body>
+</html>

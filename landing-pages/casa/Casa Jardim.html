@@ -1,0 +1,897 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Casa Jardim · Itacaré · Housemap</title>
+  <meta name="description" content="Uma casa de três pisos em Itacaré, com pátio interno, biblioteca e vista para o mar. Disponível através da Housemap.">
+  <link rel="stylesheet" href="../.design-system/colors_and_type.css">
+  <link rel="stylesheet" href="../shared/styles-1.css">
+  <link rel="stylesheet" href="../shared/styles-2.css">
+  <link rel="stylesheet" href="../shared/styles-3.css">
+  <link rel="stylesheet" href="../shared/styles-4.css">
+</head>
+<body style="background-color: rgb(255, 255, 255);">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     NAV
+     ═════════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav__brand" aria-label="Housemap">
+    <img src="logo-mono-white.svg" alt="Housemap" class="nav__brand-logo nav__brand-logo--light">
+    <img src="logo-mono-black.svg" alt="" aria-hidden="true" class="nav__brand-logo nav__brand-logo--dark">
+  </a>
+  <ul class="nav__links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#plantas">Plantas</a></li>
+    <li><a href="#tour">Ambientes</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+  </ul>
+  <div class="nav__actions">
+    <a href="#contato" class="nav__cta">Agendar visita</a>
+    <button class="nav__hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-sentinel" aria-hidden="true"></div>
+
+<!-- mobile drawer -->
+<div class="nav__drawer" id="navDrawer">
+  <ul class="nav__drawer-links">
+    <li><a href="#sobre" class="nav__drawer-link">Sobre</a></li>
+    <li><a href="#galeria" class="nav__drawer-link">Galeria</a></li>
+    <li><a href="#plantas" class="nav__drawer-link">Plantas</a></li>
+    <li><a href="#tour" class="nav__drawer-link">Ambientes</a></li>
+    <li><a href="#localizacao" class="nav__drawer-link">Localização</a></li>
+    <li><a href="#contato" class="nav__drawer-link nav__drawer-cta">Agendar visita</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     HERO
+     ═════════════════════════════════════════════════════════════════ -->
+<header class="hero" data-screen-label="01 Hero">
+  <div class="hero__media" aria-hidden="true"></div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <div class="hero__top">
+      <div class="eyebrow"><span class="dot"></span>Disponível · Casa nº 087</div>
+      <div class="hero__location">
+        <strong>Itacaré</strong>
+        <span>Bahia, Brasil — 14°16′ S</span>
+      </div>
+    </div>
+
+    <h1 class="hero__title">
+      Casa
+      <em>Nova.</em>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__byline">
+        Três pisos, pátio interno e biblioteca de pé-direito duplo —
+        projetada por <strong>estúdio Veredas</strong>, em 2019, no litoral sul da Bahia.
+      </p>
+      <div class="hero__scroll">
+        Role para descobrir
+        <div class="hero__scroll-line"></div>
+      </div>
+      <div class="hero__price">
+        <div class="hero__price-label">A partir de</div>
+        <div class="hero__price-value">R$ <strong>4,2</strong> mi</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     METRICS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="metrics" data-screen-label="02 Metrics">
+  <div class="container">
+    <div class="metrics__inner">
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">312</span>
+          <span class="metric-unit">m²</span>
+        </div>
+        <div class="metric-label">Área construída</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">04</span>
+          <span class="metric-unit">amb</span>
+        </div>
+        <div class="metric-label">Quartos</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">02</span>
+          <span class="metric-unit">priv</span>
+        </div>
+        <div class="metric-label">Suítes</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">03</span>
+          <span class="metric-unit">cob</span>
+        </div>
+        <div class="metric-label">Vagas garagem</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ABOUT
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="about section" id="sobre" data-screen-label="03 About">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__lead">
+        <div class="eyebrow"><span class="dot"></span>Sobre o imóvel</div>
+        <h2>Uma casa que <em>respira</em> entre o pátio e o mar.</h2>
+        <p class="lede">
+          Concebida em torno de um pátio interno aberto, a Casa Jardim distribui
+          seus três pisos como capítulos: o térreo público, o íntimo no meio,
+          e a cobertura como mirante para o oceano.
+        </p>
+      </div>
+      <div class="about__body">
+        <p class="editorial">
+          A entrada se faz por uma <strong>passarela de cumaru</strong> sobre uma fina
+          lâmina d'água. À direita, a sala de estar de pé-direito duplo abre-se
+          por um pano de vidro de seis metros para o jardim posterior. À esquerda,
+          a cozinha integrada, em mármore travertino e armários de freijó, serve
+          a uma mesa para dez pessoas no terraço coberto.
+        </p>
+
+        <p class="about__pull">
+          “Quisemos uma casa onde a luz fosse o material principal — e o silêncio,
+          o segundo.”
+        </p>
+
+        <p class="editorial">
+          O segundo pavimento abriga as quatro suítes, dispostas em duas alas
+          separadas pela <strong>biblioteca</strong>: um vão de pé-direito duplo
+          com escada metálica preta e estantes do piso ao teto. Da cobertura,
+          jardim de inverno, sauna a vapor e vista limpa para a
+          Mata Atlântica e o mar de Itacaré.
+        </p>
+
+        <div class="about__signature">
+          <div class="about__signature-line"></div>
+          <div class="about__signature-text">
+            Texto curatorial — Mariana Albuquerque, Housemap Editorial
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     GALLERY
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="gallery" id="galeria" data-screen-label="04 Gallery">
+  <div class="gallery__head">
+    <h2>Olhares <em>pela casa.</em></h2>
+    <p>
+      Fotografada por <strong>Pedro Vannucchi</strong> em uma manhã de junho.
+      Sem ajustes de cor, sem ambientação — apenas a casa, vivida.
+    </p>
+  </div>
+
+  <div class="gallery__grid">
+    <div class="gallery__item gi-1" data-caption="Sala de estar" style="background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&amp;fit=crop&amp;w=2000&amp;q=80')"></div>
+    <div class="gallery__item gi-2" data-caption="Cozinha" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1600&amp;q=80')"></div>
+    <div class="gallery__item gi-3" data-caption="Pátio interno" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=1600&amp;q=80')"></div>
+    <div class="gallery__item gi-4" data-caption="Suíte master" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=1600&amp;q=80')"></div>
+    <div class="gallery__item gi-5" data-caption="Banheiro" style="background-image:url('https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&amp;fit=crop&amp;w=1600&amp;q=80')"></div>
+    <div class="gallery__item gi-6" data-caption="Cobertura" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1600&amp;q=80')"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PLANTAS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="plantas section" id="plantas" data-screen-label="05 Plantas">
+  <div class="container">
+    <div class="plantas__head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Plantas técnicas</div>
+        <h2>Três pavimentos, <em>uma narrativa.</em></h2>
+      </div>
+      <p>
+        Cada piso pensado como um capítulo distinto. Selecione o
+        pavimento abaixo para ver áreas, ambientes e medidas.
+      </p>
+    </div>
+
+    <div class="plantas__tabs" role="tablist">
+      <button class="plantas__tab" role="tab" aria-selected="true" data-tab="0">Térreo · 124m²</button>
+      <button class="plantas__tab" role="tab" aria-selected="false" data-tab="1">Pavimento Superior · 138m²</button>
+      <button class="plantas__tab" role="tab" aria-selected="false" data-tab="2">Cobertura · 50m²</button>
+    </div>
+
+    <!-- PLANTA: Térreo -->
+    <div class="plantas__panel" data-panel="0">
+      <div class="plantas__draw">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <!-- outer walls -->
+          <g stroke="#1F211F" stroke-width="2.5" fill="none">
+            <rect x="40" y="40" width="400" height="280"></rect>
+            <!-- internal walls -->
+            <line x1="40" y1="160" x2="220" y2="160"></line>
+            <line x1="220" y1="40" x2="220" y2="220"></line>
+            <line x1="220" y1="220" x2="440" y2="220"></line>
+            <line x1="320" y1="160" x2="320" y2="220"></line>
+            <!-- patio -->
+            <rect x="240" y="60" width="80" height="80" stroke-dasharray="4 4" stroke="#0BE589"></rect>
+          </g>
+          <!-- doors / openings (gaps) -->
+          <g stroke="#FAF8F2" stroke-width="4">
+            <line x1="120" y1="160" x2="160" y2="160"></line>
+            <line x1="220" y1="100" x2="220" y2="140"></line>
+            <line x1="280" y1="220" x2="320" y2="220"></line>
+          </g>
+          <!-- room labels -->
+          <g font-family="Nunito Sans" font-size="11" font-weight="700" fill="#3D403F" letter-spacing="1">
+            <text x="60" y="100">SALA DE ESTAR</text>
+            <text x="60" y="240">COZINHA</text>
+            <text x="252" y="108" fill="#07995B">PÁTIO</text>
+            <text x="350" y="100">JANTAR</text>
+            <text x="240" y="270">LAVABO</text>
+            <text x="340" y="270">DESPENSA</text>
+          </g>
+          <!-- dimensions -->
+          <g font-family="Nunito Sans" font-size="9" fill="#838A88">
+            <text x="220" y="32" text-anchor="middle">15.6 m</text>
+            <text x="28" y="184" transform="rotate(-90 28 184)">11.2 m</text>
+          </g>
+          <!-- north -->
+          <g transform="translate(420 60)" font-family="Nunito Sans" font-size="9" fill="#3D403F" font-weight="700">
+            <circle r="10" fill="none" stroke="#3D403F"></circle>
+            <text y="3" text-anchor="middle">N</text>
+          </g>
+        </svg>
+      </div>
+      <div class="plantas__rooms">
+        <h3>Térreo</h3>
+        <p class="lede" style="font-size:18px;line-height:28px;color:rgba(240,237,229,0.78)">
+          O piso público da casa. Sala, cozinha e jantar fluem ao redor do pátio,
+          que ilumina e ventila por todos os lados.
+        </p>
+        <div class="plantas__specs">
+          <div>
+            <div class="plantas__spec-num">124<span style="font-size:.4em;color:rgba(240,237,229,.5)"> m²</span></div>
+            <div class="plantas__spec-label">Área interna</div>
+          </div>
+          <div>
+            <div class="plantas__spec-num">3.6<span style="font-size:.4em;color:rgba(240,237,229,.5)"> m</span></div>
+            <div class="plantas__spec-label">Pé-direito</div>
+          </div>
+        </div>
+        <ul class="plantas__roomlist">
+          <li><span>Sala de estar</span><span>32 m²</span></li>
+          <li><span>Cozinha integrada</span><span>22 m²</span></li>
+          <li><span>Sala de jantar</span><span>28 m²</span></li>
+          <li><span>Pátio interno</span><span>16 m²</span></li>
+          <li><span>Lavabo + despensa</span><span>12 m²</span></li>
+          <li><span>Hall de entrada</span><span>14 m²</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PLANTA: Superior -->
+    <div class="plantas__panel" data-panel="1" hidden="">
+      <div class="plantas__draw">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <g stroke="#1F211F" stroke-width="2.5" fill="none">
+            <rect x="40" y="40" width="400" height="280"></rect>
+            <line x1="200" y1="40" x2="200" y2="320"></line>
+            <line x1="280" y1="40" x2="280" y2="320"></line>
+            <line x1="40" y1="180" x2="200" y2="180"></line>
+            <line x1="280" y1="180" x2="440" y2="180"></line>
+            <!-- biblioteca void -->
+            <rect x="200" y="120" width="80" height="120" stroke-dasharray="4 4" stroke="#0BE589"></rect>
+          </g>
+          <g stroke="#FAF8F2" stroke-width="4">
+            <line x1="100" y1="180" x2="140" y2="180"></line>
+            <line x1="320" y1="180" x2="360" y2="180"></line>
+          </g>
+          <g font-family="Nunito Sans" font-size="11" font-weight="700" fill="#3D403F" letter-spacing="1">
+            <text x="60" y="100">SUÍTE MASTER</text>
+            <text x="60" y="240">SUÍTE 2</text>
+            <text x="216" y="108" fill="#07995B">BIBLIOTECA</text>
+            <text x="216" y="124" fill="#07995B" font-size="8">vão duplo</text>
+            <text x="300" y="100">QUARTO 3</text>
+            <text x="300" y="240">QUARTO 4</text>
+          </g>
+        </svg>
+      </div>
+      <div class="plantas__rooms">
+        <h3>Pavimento superior</h3>
+        <p class="lede" style="font-size:18px;line-height:28px;color:rgba(240,237,229,0.78)">
+          As quatro suítes em duas alas. No centro, a biblioteca de pé-direito
+          duplo serve de eixo e luz.
+        </p>
+        <div class="plantas__specs">
+          <div>
+            <div class="plantas__spec-num">138<span style="font-size:.4em;color:rgba(240,237,229,.5)"> m²</span></div>
+            <div class="plantas__spec-label">Área interna</div>
+          </div>
+          <div>
+            <div class="plantas__spec-num">2.8<span style="font-size:.4em;color:rgba(240,237,229,.5)"> m</span></div>
+            <div class="plantas__spec-label">Pé-direito</div>
+          </div>
+        </div>
+        <ul class="plantas__roomlist">
+          <li><span>Suíte master + closet</span><span>38 m²</span></li>
+          <li><span>Suíte 2</span><span>26 m²</span></li>
+          <li><span>Quarto 3</span><span>18 m²</span></li>
+          <li><span>Quarto 4 / escritório</span><span>16 m²</span></li>
+          <li><span>Biblioteca (vão duplo)</span><span>24 m²</span></li>
+          <li><span>Banho compartilhado</span><span>12 m²</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PLANTA: Cobertura -->
+    <div class="plantas__panel" data-panel="2" hidden="">
+      <div class="plantas__draw">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <g stroke="#1F211F" stroke-width="2.5" fill="none">
+            <rect x="60" y="60" width="360" height="240"></rect>
+            <line x1="240" y1="60" x2="240" y2="180"></line>
+            <line x1="60" y1="180" x2="240" y2="180"></line>
+            <!-- piscina -->
+            <rect x="260" y="90" width="140" height="60" fill="#9EFFD6" fill-opacity=".4" stroke="#0BE589"></rect>
+            <!-- jardim -->
+            <circle cx="120" cy="240" r="14" fill="none" stroke="#0BE589" stroke-dasharray="3 3"></circle>
+            <circle cx="180" cy="260" r="10" fill="none" stroke="#0BE589" stroke-dasharray="3 3"></circle>
+            <circle cx="320" cy="240" r="12" fill="none" stroke="#0BE589" stroke-dasharray="3 3"></circle>
+          </g>
+          <g font-family="Nunito Sans" font-size="11" font-weight="700" fill="#3D403F" letter-spacing="1">
+            <text x="80" y="120">SAUNA</text>
+            <text x="100" y="220">JARDIM DE INVERNO</text>
+            <text x="280" y="125" fill="#07995B">PISCINA</text>
+            <text x="280" y="220">SOLÁRIO</text>
+          </g>
+        </svg>
+      </div>
+      <div class="plantas__rooms">
+        <h3>Cobertura</h3>
+        <p class="lede" style="font-size:18px;line-height:28px;color:rgba(240,237,229,0.78)">
+          O mirante. Piscina aquecida, sauna a vapor e vista limpa
+          para o oceano e a Mata Atlântica.
+        </p>
+        <div class="plantas__specs">
+          <div>
+            <div class="plantas__spec-num">50<span style="font-size:.4em;color:rgba(240,237,229,.5)"> m²</span></div>
+            <div class="plantas__spec-label">Área coberta</div>
+          </div>
+          <div>
+            <div class="plantas__spec-num">86<span style="font-size:.4em;color:rgba(240,237,229,.5)"> m²</span></div>
+            <div class="plantas__spec-label">Área externa</div>
+          </div>
+        </div>
+        <ul class="plantas__roomlist">
+          <li><span>Piscina aquecida</span><span>14 m²</span></li>
+          <li><span>Solário</span><span>32 m²</span></li>
+          <li><span>Sauna a vapor</span><span>9 m²</span></li>
+          <li><span>Jardim de inverno</span><span>18 m²</span></li>
+          <li><span>Bar coberto</span><span>16 m²</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     TOUR
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="tour" id="tour" data-screen-label="06 Tour">
+  <div class="tour__head">
+    <h2>Os <em>ambientes</em>.</h2>
+    <p>
+      Cinco peças que definem o caráter da casa — mostradas
+      em luz natural, sem produção.
+    </p>
+  </div>
+
+  <div class="tour__rooms">
+    <article class="tour__room">
+      <div class="tour__photo" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=2000&amp;q=80')"></div>
+      <div class="tour__copy">
+        <div class="label">01 · Sala de estar</div>
+        <h3>Pé-direito duplo, <em>luz contínua.</em></h3>
+        <p>
+          Pano de vidro de seis metros, lareira a etanol embutida em
+          travertino e piso de cumaru reaproveitado de uma demolição
+          em Higienópolis.
+        </p>
+        <ul class="tour__features">
+          <li>Pé-direito duplo · 6,2 m</li>
+          <li>Lareira a etanol</li>
+          <li>Piso em cumaru de reuso</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tour__room">
+      <div class="tour__photo" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=2000&amp;q=80')"></div>
+      <div class="tour__copy">
+        <div class="label">02 · Cozinha</div>
+        <h3>Travertino e <em>freijó.</em></h3>
+        <p>
+          Cozinha de inspiração italiana, com bancada única em mármore travertino
+          de 4cm e armários sob medida em freijó com acabamento óleo.
+        </p>
+        <ul class="tour__features">
+          <li>Bancada única · 4,2 m</li>
+          <li>Coifa de aço escovado</li>
+          <li>Forno a vapor + convencional</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tour__room">
+      <div class="tour__photo" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=2000&amp;q=80')"></div>
+      <div class="tour__copy">
+        <div class="label">03 · Suíte master</div>
+        <h3>Closet, hidromassagem, <em>vista do mar.</em></h3>
+        <p>
+          A suíte ocupa toda a ala leste do pavimento superior. Closet privativo,
+          banheira de imersão posicionada para o mar de Itacaré.
+        </p>
+        <ul class="tour__features">
+          <li>38 m² + closet</li>
+          <li>Banheira freestanding</li>
+          <li>Sacada particular</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tour__room">
+      <div class="tour__photo" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=2000&amp;q=80')"></div>
+      <div class="tour__copy">
+        <div class="label">04 · Pátio interno</div>
+        <h3>O <em>coração</em> da casa.</h3>
+        <p>
+          16m² abertos para o céu. Uma figueira centenária transplantada
+          divide o piso em duas áreas — a água e a pedra.
+        </p>
+        <ul class="tour__features">
+          <li>Figueira centenária</li>
+          <li>Espelho d'água</li>
+          <li>Iluminação programável</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tour__room">
+      <div class="tour__photo" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2000&amp;q=80')"></div>
+      <div class="tour__copy">
+        <div class="label">05 · Cobertura</div>
+        <h3>Piscina, sauna e <em>mar aos pés.</em></h3>
+        <p>
+          A laje viva: piscina de borda infinita voltada
+          para o pôr do sol sobre o mar, sauna a vapor com porta de cumaru maciço.
+        </p>
+        <ul class="tour__features">
+          <li>Piscina aquecida 14 m²</li>
+          <li>Sauna a vapor</li>
+          <li>Bar coberto + churrasqueira</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     AMENITIES
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="amenities section" data-screen-label="07 Amenities">
+  <div class="container">
+    <div class="amenities__head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Detalhes técnicos</div>
+        <h2>Tudo que você <em>não vê</em>, mas sente.</h2>
+      </div>
+      <p>
+        A casa foi entregue em 2019 com infraestrutura completa para automação,
+        áudio multiroom, climatização zonada e sistema de captação de água
+        pluvial dimensionado para 8.000 litros.
+      </p>
+    </div>
+
+    <div class="amenities__list">
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"></path><circle cx="12" cy="12" r="4"></circle></svg></div>
+        <div>
+          <div class="amenity__title">Automação KNX</div>
+          <div class="amenity__desc">Iluminação, persianas e clima controlados por painel ou app.</div>
+        </div>
+      </div>
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 0 1 18 0M6 12a6 6 0 0 1 12 0M9 12a3 3 0 0 1 6 0"></path><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg></div>
+        <div>
+          <div class="amenity__title">Áudio multiroom</div>
+          <div class="amenity__desc">Sistema Sonos integrado a 7 zonas independentes da casa.</div>
+        </div>
+      </div>
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 8c0-3 3-5 7-5s7 2 7 5-3 5-7 5-7-2-7-5z"></path></svg></div>
+        <div>
+          <div class="amenity__title">Captação pluvial</div>
+          <div class="amenity__desc">Reservatório de 8.000L para irrigação e descargas.</div>
+        </div>
+      </div>
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="1"></rect><path d="M7 12h10M9 9v6M15 9v6"></path></svg></div>
+        <div>
+          <div class="amenity__title">Painéis solares</div>
+          <div class="amenity__desc">Sistema fotovoltaico de 8kWp · cobre 78% do consumo médio.</div>
+        </div>
+      </div>
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"></path></svg></div>
+        <div>
+          <div class="amenity__title">Estrutura sismo-resistente</div>
+          <div class="amenity__desc">Lajes de 22cm com armadura dupla; fundações em estaca raiz.</div>
+        </div>
+      </div>
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18M3 12h18"></path></svg></div>
+        <div>
+          <div class="amenity__title">Climatização zonada</div>
+          <div class="amenity__desc">Ar-condicionado VRF Daikin com 9 evaporadores independentes.</div>
+        </div>
+      </div>
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6v6H9z"></path><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg></div>
+        <div>
+          <div class="amenity__title">Segurança integrada</div>
+          <div class="amenity__desc">12 câmeras IP, sensores de presença e fechaduras biométricas.</div>
+        </div>
+      </div>
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 21V8l7-5 7 5v13"></path><path d="M10 21v-6h4v6"></path><circle cx="12" cy="11" r="1.5"></circle></svg></div>
+        <div>
+          <div class="amenity__title">Vagas cobertas</div>
+          <div class="amenity__desc">3 vagas + carregador veicular elétrico Wallbox 22kW.</div>
+        </div>
+      </div>
+      <div class="amenity">
+        <div class="amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12c4 0 4-4 8-4s4 4 8 4M3 18c4 0 4-4 8-4s4 4 8 4"></path></svg></div>
+        <div>
+          <div class="amenity__title">Piscina aquecida</div>
+          <div class="amenity__desc">Sistema solar térmico + aquecedor de apoio a gás natural.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LOCATION
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="location section" id="localizacao" data-screen-label="08 Location">
+  <div class="container">
+    <div class="location__grid">
+      <div class="location__lead">
+        <div class="eyebrow"><span class="dot"></span>Localização</div>
+        <h2>Itacaré, <em>litoral sul.</em></h2>
+        <p>
+          Em uma das ruas mais charmosas da vila, a poucos passos da
+          Praia da Concha e cercada pela Mata Atlântica preservada.
+        </p>
+        <div class="location__address">
+          <strong>R. Lodônio Almeida, 487</strong>
+          Centro — Itacaré, BA<br>
+          CEP 45530-000
+        </div>
+        <ul class="location__nearby">
+          <li><span class="num">01</span><span class="name">Praia da Concha<em>Praia urbana · águas calmas</em></span><span class="dist">300 m</span></li>
+          <li><span class="num">02</span><span class="name">Praia de Tiririca<em>Surfe · trilha · mirante</em></span><span class="dist">1.2 km</span></li>
+          <li><span class="num">03</span><span class="name">Parque Estadual Serra do Conduru<em>Mata Atlântica · trilhas</em></span><span class="dist">18 km</span></li>
+          <li><span class="num">04</span><span class="name">Centro de Itacaré<em>Gastronomia · comércio local</em></span><span class="dist">400 m</span></li>
+          <li><span class="num">05</span><span class="name">Posto de Saúde<em>Atendimento 24h</em></span><span class="dist">600 m</span></li>
+        </ul>
+      </div>
+
+      <div class="location__map">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="none">
+          <!-- ruas / contorno do bairro -->
+          <rect width="400" height="500" fill="#E8E4D9"></rect>
+          <!-- street grid -->
+          <g stroke="#FFFFFF" stroke-width="14" stroke-linecap="round">
+            <line x1="-20" y1="120" x2="420" y2="80"></line>
+            <line x1="-20" y1="240" x2="420" y2="220"></line>
+            <line x1="-20" y1="380" x2="420" y2="360"></line>
+            <line x1="80" y1="-20" x2="120" y2="520"></line>
+            <line x1="200" y1="-20" x2="220" y2="520"></line>
+            <line x1="320" y1="-20" x2="340" y2="520"></line>
+          </g>
+          <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.7">
+            <line x1="-20" y1="180" x2="420" y2="160"></line>
+            <line x1="-20" y1="310" x2="420" y2="290"></line>
+            <line x1="140" y1="-20" x2="160" y2="520"></line>
+            <line x1="260" y1="-20" x2="280" y2="520"></line>
+          </g>
+          <!-- park / green block -->
+          <rect x="40" y="380" width="120" height="80" fill="#B7D9B0" rx="4"></rect>
+          <rect x="280" y="80" width="80" height="80" fill="#B7D9B0" rx="4"></rect>
+          <!-- buildings -->
+          <g fill="#D8D2C2">
+            <rect x="20" y="200" width="50" height="35" rx="2"></rect>
+            <rect x="170" y="40" width="20" height="30" rx="2"></rect>
+            <rect x="240" y="240" width="30" height="50" rx="2"></rect>
+            <rect x="100" y="280" width="30" height="40" rx="2"></rect>
+            <rect x="350" y="280" width="40" height="60" rx="2"></rect>
+          </g>
+          <!-- contour rings -->
+          <g fill="none" stroke="#0BE589" stroke-dasharray="3 4" opacity="0.5">
+            <circle cx="208" cy="190" r="48"></circle>
+            <circle cx="208" cy="190" r="96"></circle>
+            <circle cx="208" cy="190" r="144"></circle>
+          </g>
+          <!-- nearby pins -->
+          <g font-family="Nunito Sans" font-size="9" font-weight="700" fill="#1F211F">
+            <circle cx="240" cy="240" r="4" fill="#1F211F"></circle>
+            <text x="248" y="244">01</text>
+            <circle cx="120" cy="320" r="4" fill="#1F211F"></circle>
+            <text x="128" y="324">02</text>
+            <circle cx="320" cy="120" r="4" fill="#1F211F"></circle>
+            <text x="328" y="124">03</text>
+          </g>
+        </svg>
+        <div class="location__map-pin">
+          <div class="pin-label">Casa Jardim</div>
+          <div class="pin-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     NUMBERS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="numbers section--tight" data-screen-label="09 Numbers">
+  <div class="container">
+    <div class="numbers__inner">
+      <div class="number">
+        <div class="number__num">2019</div>
+        <div class="number__label">Ano de entrega</div>
+      </div>
+      <div class="number">
+        <div class="number__num">312<em>m²</em></div>
+        <div class="number__label">Construído</div>
+      </div>
+      <div class="number">
+        <div class="number__num">240<em>m²</em></div>
+        <div class="number__label">Terreno</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CTA
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="cta" id="contato" data-screen-label="10 Contact">
+  <div class="cta__bg" aria-hidden="true"></div>
+  <div class="cta__inner">
+    <div class="cta__lead">
+      <div class="eyebrow" style="color:rgba(245,241,234,.7)"><span class="dot"></span>Agende uma visita</div>
+      <h2>Vamos <em>conhecer</em> a casa juntos.</h2>
+      <p>
+        Visitas mediadas por um corretor Housemap, sempre em horário cheio.
+        Confirmamos a disponibilidade em até 4h úteis.
+      </p>
+      <div class="cta__contact">
+        <div class="cta__contact-row">
+          <span class="label">Corretora</span>
+          <span><strong>Marina Sato</strong> · CRECI 198.342</span>
+        </div>
+        <div class="cta__contact-row">
+          <span class="label">Telefone</span>
+          <a href="tel:+5573987654321">+55 73 98765 4321</a>
+        </div>
+        <div class="cta__contact-row">
+          <span class="label">Email</span>
+          <a href="mailto:casa-jardim@housemap.com.br">casa-jardim@housemap.com.br</a>
+        </div>
+        <div class="cta__contact-row">
+          <span class="label">Tour ao vivo</span>
+          <span>Quartas e sábados, 10h</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="cta__form" id="contactForm" novalidate="">
+      <h3>Solicitar visita</h3>
+
+      <div class="cta__form-row split">
+        <div class="cta__form-field">
+          <label for="cf-name">Nome</label>
+          <input id="cf-name" type="text" placeholder="Como se chama?" required="">
+        </div>
+        <div class="cta__form-field">
+          <label for="cf-phone">Telefone</label>
+          <input id="cf-phone" type="tel" placeholder="(11) 9 ____" required="">
+        </div>
+      </div>
+
+      <div class="cta__form-row">
+        <div class="cta__form-field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" type="email" placeholder="seu@email.com" required="">
+        </div>
+      </div>
+
+      <div class="cta__form-row">
+        <label class="label" style="color:var(--casa-muted);font-size:11px">Período preferido</label>
+        <div class="cta__chips">
+          <button type="button" class="cta__chip" data-chip="period" aria-pressed="true">Manhã</button>
+          <button type="button" class="cta__chip" data-chip="period" aria-pressed="false">Tarde</button>
+          <button type="button" class="cta__chip" data-chip="period" aria-pressed="false">Fim de semana</button>
+        </div>
+      </div>
+
+      <div class="cta__form-row">
+        <div class="cta__form-field">
+          <label for="cf-msg">Mensagem (opcional)</label>
+          <textarea id="cf-msg" placeholder="Algo que possamos preparar antes da visita?"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="cta__submit">
+        <span>Solicitar visita</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+      </button>
+
+      <div class="cta__footnote">
+        Ao enviar você concorda com nossa política de privacidade.
+        Não compartilhamos seus dados com terceiros.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     FOOTER
+     ═════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">
+          <img src="logo-mono-white.svg" alt="Housemap" style="height: 48px; width: auto; display: block;" />
+        </div>
+        <p class="footer__tag">
+          Imóveis curados, descritos como deveriam ser:
+          com cuidado, em português claro, sem jargão.
+        </p>
+      </div>
+      <div class="footer__col">
+        <h4>O imóvel</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#plantas">Plantas</a></li>
+          <li><a href="#tour">Ambientes</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Housemap</h4>
+        <ul>
+          <li><a href="#">Acervo</a></li>
+          <li><a href="#">Histórias</a></li>
+          <li><a href="#">Para corretores</a></li>
+          <li><a href="#">Imprensa</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:ola@housemap.com.br">ola@housemap.com.br</a></li>
+          <li><a href="#">+55 73 4040 8888</a></li>
+          <li><a href="#">@housemap</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div>© 2026 Housemap Tecnologia Imobiliária Ltda. — CNPJ 32.998.187/0001-04</div>
+      <div><a href="#">Privacidade</a> · <a href="#">Termos</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Nav scroll state — IntersectionObserver on sentinel
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.nav');
+    const sentinel = document.querySelector('.nav-sentinel');
+    if (nav && sentinel) {
+      const io = new IntersectionObserver(([entry]) => {
+        nav.classList.toggle('is-scrolled', !entry.isIntersecting);
+      }, { rootMargin: '-80px 0px 0px 0px', threshold: 0 });
+      io.observe(sentinel);
+    }
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('navHamburger');
+  const drawer = document.getElementById('navDrawer');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('is-open');
+    drawer.classList.toggle('is-open', open);
+    hamburger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  // Close drawer on link click
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('is-open');
+      drawer.classList.remove('is-open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Plantas tabs
+  const tabs = document.querySelectorAll('.plantas__tab');
+  const panels = document.querySelectorAll('.plantas__panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const idx = tab.dataset.tab;
+      tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+      panels.forEach(p => {
+        if (p.dataset.panel === idx) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
+      });
+    });
+  });
+
+  // Chip toggles (single-select per group)
+  document.querySelectorAll('[data-chip]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const group = chip.dataset.chip;
+      document.querySelectorAll(`[data-chip="${group}"]`).forEach(c => {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+    });
+  });
+
+  // Form submit (mock)
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const submit = form.querySelector('.cta__submit span');
+    const original = submit.textContent;
+    submit.textContent = 'Visita solicitada ✓';
+    form.querySelector('.cta__submit').style.background = 'var(--casa-mint-deep)';
+    setTimeout(() => {
+      submit.textContent = original;
+      form.querySelector('.cta__submit').style.background = '';
+      form.reset();
+      document.querySelectorAll('[data-chip]').forEach((c, i) => {
+        c.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      });
+    }, 2400);
+  });
+})();
+</script>
+
+
+
+</body></html>

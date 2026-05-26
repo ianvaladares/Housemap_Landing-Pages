@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gorges Residence · Salvador · Gorges Incorporadora</title>
+<meta name="description" content="Apartamentos de 2 a 4 quartos na Barra em Salvador, BA. Duas torres, vista mar, lazer completo. Gorges Incorporadora.">
+<link rel="stylesheet" href="../.design-system/colors_and_type.css">
+<link rel="stylesheet" href="../shared/styles-1.css">
+<link rel="stylesheet" href="../shared/styles-2.css">
+<link rel="stylesheet" href="../shared/styles-3.css">
+<link rel="stylesheet" href="../shared/styles-4.css">
+<link rel="stylesheet" href="styles-predio.css">
+<style>
+/* ── Mapbox controls (reused from loteamento) ── */
+.location__map-controls {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  display: flex; background: rgba(255,255,255,.95); border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); overflow: hidden;
+}
+.map-view-btn {
+  background: transparent; border: 0; padding: 8px 16px; cursor: pointer;
+  font: 700 12px/1 'Nunito Sans',sans-serif; color: var(--casa-muted);
+  transition: all .2s;
+}
+.map-view-btn.active { background: var(--casa-ink); color: #fff; }
+.map-view-btn:hover:not(.active) { background: rgba(0,0,0,.06); }
+.location__map-badge {
+  position: absolute; bottom: 16px; left: 16px; z-index: 2;
+  background: rgba(255,255,255,.95); padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); border-radius: 4px;
+}
+.pin-dot-inline {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--casa-mint); flex-shrink: 0;
+}
+.location__map-badge strong {
+  font: 700 14px/1.2 'Nunito Sans',sans-serif; color: var(--casa-ink); display: block;
+}
+.location__map-badge span {
+  font: 400 12px/1.3 'Nunito Sans',sans-serif; color: var(--casa-muted);
+}
+.location__map-links {
+  display: flex; gap: 24px; margin-top: 12px;
+}
+.location__map-links a {
+  font: 600 13px/1 'Nunito Sans',sans-serif; color: var(--hm-green-500);
+  text-decoration: none; display: flex; align-items: center; gap: 6px;
+}
+.location__map-links a:hover { text-decoration: underline; }
+.location__map-links a svg { width: 14px; height: 14px; }
+</style>
+<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css">
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     NAV
+     ═════════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav__brand" aria-label="Gorges Incorporadora">
+    <img src="logo-mono-white.svg" alt="Housemap" class="nav__brand-logo nav__brand-logo--light">
+    <img src="logo-mono-black.svg" alt="" aria-hidden="true" class="nav__brand-logo nav__brand-logo--dark">
+  </a>
+  <ul class="nav__links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#tipologias">Tipologias</a></li>
+    <li><a href="#pavimentos">Pavimentos</a></li>
+    <li><a href="#lazer">Lazer</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+  </ul>
+  <div class="nav__actions">
+    <a href="https://market-uat.housemap.com.br/e/gorges-residence?ref=nav" class="nav__cta" target="_blank" rel="noopener">Comprar apartamento</a>
+    <button class="nav__hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-sentinel" aria-hidden="true"></div>
+
+<!-- mobile drawer -->
+<div class="nav__drawer" id="navDrawer">
+  <ul class="nav__drawer-links">
+    <li><a href="#sobre" class="nav__drawer-link">Sobre</a></li>
+    <li><a href="#tipologias" class="nav__drawer-link">Tipologias</a></li>
+    <li><a href="#pavimentos" class="nav__drawer-link">Pavimentos</a></li>
+    <li><a href="#lazer" class="nav__drawer-link">Lazer</a></li>
+    <li><a href="#localizacao" class="nav__drawer-link">Localização</a></li>
+    <li><a href="https://market-uat.housemap.com.br/e/gorges-residence?ref=nav-mobile" class="nav__drawer-link nav__drawer-cta" target="_blank" rel="noopener">Comprar apartamento</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     HERO
+     ═════════════════════════════════════════════════════════════════ -->
+<header class="hero" data-screen-label="01 Hero">
+  <div class="hero__media" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80');filter:brightness(0.62)"></div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <div class="hero__top">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Lançamento · 2/4 a 3/4</div>
+        <div class="hero__badge" style="margin-top:16px">
+          <span class="hero__badge-dot"></span>
+          Pré-lançamento
+        </div>
+      </div>
+      <div class="hero__location">
+        <strong>Salvador</strong>
+        <span>Bahia, Brasil — 12°58′ S</span>
+      </div>
+    </div>
+
+    <h1 class="hero__title">
+      Gorges
+      <em>Residence.</em>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__byline">
+        Duas torres com vista permanente para o mar na Barra —
+        por <strong>Gorges Incorporadora</strong>. Entrega dez/2027.
+      </p>
+      <div class="hero__scroll">
+        Role para descobrir
+        <div class="hero__scroll-line"></div>
+      </div>
+      <div class="hero__price">
+        <div class="hero__price-label">A partir de</div>
+        <div class="hero__price-value">R$ <strong>850</strong> mil</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     METRICS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="metrics" data-screen-label="02 Metrics">
+  <div class="container">
+    <div class="metrics__inner">
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">02</span>
+          <span class="metric-unit">un</span>
+        </div>
+        <div class="metric-label">Torres</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">28</span>
+          <span class="metric-unit">pav</span>
+        </div>
+        <div class="metric-label">Andares</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">224</span>
+          <span class="metric-unit">ap</span>
+        </div>
+        <div class="metric-label">Unidades</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">04</span>
+          <span class="metric-unit">tp</span>
+        </div>
+        <div class="metric-label">Tipologias</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ABOUT
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="about section" id="sobre" data-screen-label="03 About">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__lead">
+        <div class="eyebrow"><span class="dot"></span>Sobre o empreendimento</div>
+        <h2>Duas torres na Barra com vista que não se <em>perde.</em></h2>
+        <p class="lede">
+          O Gorges Residence nasce da confluência entre a frente marítima
+          de Salvador e a arquitetura que se projeta para fora —
+          varandas contínuas, panos de vidro e orientação solar estudada andar a andar.
+        </p>
+      </div>
+      <div class="about__body">
+        <p class="editorial">
+          O projeto é assinado pelo escritório <strong>Maestri Arquitetos</strong>,
+          que desenhou as duas torres como lâminas paralelas rotacionadas em 12 graus
+          entre si — garantindo que nenhum apartamento a partir do 8º andar tenha a
+          vista obstruída pela torre vizinha. A fachada em vidro low-E com brises
+          metálicos verticais reduz o ganho térmico em 38% sem comprometer a
+          transparência.
+        </p>
+
+        <p class="about__pull">
+          "Um edifício à beira-mar não compete com a paisagem — ele a enquadra."
+        </p>
+
+        <p class="editorial">
+          No térreo, o <strong>lobby de 220 m²</strong> com pé-direito triplo conecta a
+          portaria às áreas de lazer sem interromper o fluxo visual: da recepção,
+          o olhar atravessa o lounge, a piscina e alcança o mar. No rooftop, bar
+          panorâmico e infinity pool completam uma implantação que distribui
+          2.400 m² de área de lazer em quatro pavimentos.
+        </p>
+
+        <div class="about__signature">
+          <div class="about__signature-line"></div>
+          <div class="about__signature-text">
+            Gorges Incorporadora — Salvador, BA
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     GALLERY
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="gallery" data-screen-label="04 Gallery">
+  <div class="gallery__head">
+    <h2>Imagens do <em>projeto.</em></h2>
+    <p>
+      Renders de aprovação e registros do canteiro de obras
+      em fevereiro de 2026. Projeto arquitetônico por Maestri Arquitetos.
+    </p>
+  </div>
+  <div class="gallery__grid">
+    <div class="gallery__item gi-1" data-caption="Fachada frontal" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80')"></div>
+    <div class="gallery__item gi-2" data-caption="Lobby" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="gallery__item gi-3" data-caption="Vista aérea" style="background-image:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="gallery__item gi-4" data-caption="Sala de estar" style="background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="gallery__item gi-5" data-caption="Rooftop" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="gallery__item gi-6" data-caption="Piscina" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80')"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     TIPOLOGIAS — plantas por tipologia
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="tipologias section" id="tipologias" data-screen-label="05 Tipologias">
+  <div class="container">
+    <div class="tipologias__head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Plantas</div>
+        <h2>Escolha sua <em>tipologia.</em></h2>
+      </div>
+      <p>
+        Quatro opções de planta distribuídas nas duas torres, do Studio compacto
+        à Cobertura Duplex com terraço panorâmico.
+      </p>
+    </div>
+
+    <div class="tipologias__tabs" role="tablist">
+      <button class="tipologias__tab" role="tab" aria-selected="true" data-tab="studio">Studio · 1/4</button>
+      <button class="tipologias__tab" role="tab" aria-selected="false" data-tab="2q">2 quartos · 2/4</button>
+      <button class="tipologias__tab" role="tab" aria-selected="false" data-tab="3q">3 quartos · 3/4</button>
+      <button class="tipologias__tab" role="tab" aria-selected="false" data-tab="cobertura">Cobertura duplex</button>
+    </div>
+
+    <!-- STUDIO -->
+    <div class="tipologias__panel active" id="panel-studio">
+      <div class="tipologias__draw">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <rect width="480" height="360" fill="#FAF8F2"/>
+          <rect x="40" y="30" width="400" height="300" fill="none" stroke="#3D403F" stroke-width="1.2"/>
+          <line x1="200" y1="30" x2="200" y2="330" stroke="#BEC4C2" stroke-width="0.8"/>
+          <line x1="40" y1="180" x2="200" y2="180" stroke="#BEC4C2" stroke-width="0.8"/>
+          <rect x="200" y="30" width="240" height="300" fill="rgba(13,255,153,0.04)" stroke="#0DFF99" stroke-width="0.6" stroke-dasharray="4 3"/>
+          <text x="310" y="178" font-family="Nunito Sans" font-size="10" fill="#838A88" text-anchor="middle" font-weight="700" letter-spacing="2">LIVING + QUARTO</text>
+          <text x="120" y="110" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Cozinha</text>
+          <text x="120" y="260" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Banheiro</text>
+          <rect x="358" y="30" width="82" height="60" fill="rgba(13,255,153,0.06)" stroke="#BEC4C2" stroke-width="0.5"/>
+          <text x="399" y="64" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Varanda</text>
+          <g font-family="Nunito Sans" font-size="11" fill="#3D403F" font-weight="700" text-anchor="middle">
+            <text x="240" y="22">12,00 m</text>
+            <text transform="rotate(90)" x="180" y="-446">9,20 m</text>
+          </g>
+        </svg>
+      </div>
+      <div class="tipologias__info">
+        <h3>Studio</h3>
+        <div class="tipologias__specs">
+          <div><div class="tipologias__spec-num">42</div><div class="tipologias__spec-label">m² privativos</div></div>
+          <div><div class="tipologias__spec-num">01</div><div class="tipologias__spec-label">Quarto</div></div>
+          <div><div class="tipologias__spec-num">01</div><div class="tipologias__spec-label">Banheiro</div></div>
+          <div><div class="tipologias__spec-num">01</div><div class="tipologias__spec-label">Vaga</div></div>
+        </div>
+        <ul class="tipologias__roomlist">
+          <li><span>Living integrado</span><span>18.4 m²</span></li>
+          <li><span>Cozinha americana</span><span>6.2 m²</span></li>
+          <li><span>Banheiro</span><span>4.8 m²</span></li>
+          <li><span>Varanda</span><span>5.6 m²</span></li>
+          <li><span>Área de serviço</span><span>2.4 m²</span></li>
+        </ul>
+        <div class="tipologias__price">
+          <div class="tipologias__price-label">A partir de</div>
+          <div class="tipologias__price-value">R$ <strong>850</strong>.000</div>
+        </div>
+        <a href="https://market-uat.housemap.com.br/e/gorges-residence?planta=studio&ref=plantas" class="tipologias__cta-link" target="_blank" rel="noopener">
+          Ver unidades disponíveis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 2 QUARTOS -->
+    <div class="tipologias__panel" id="panel-2q">
+      <div class="tipologias__draw">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <rect width="480" height="360" fill="#FAF8F2"/>
+          <rect x="30" y="25" width="420" height="310" fill="none" stroke="#3D403F" stroke-width="1.2"/>
+          <line x1="220" y1="25" x2="220" y2="335" stroke="#BEC4C2" stroke-width="0.8"/>
+          <line x1="30" y1="170" x2="220" y2="170" stroke="#BEC4C2" stroke-width="0.8"/>
+          <line x1="220" y1="180" x2="450" y2="180" stroke="#BEC4C2" stroke-width="0.8"/>
+          <text x="125" y="100" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Quarto 1 · suíte</text>
+          <text x="125" y="260" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Quarto 2</text>
+          <text x="340" y="100" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Living + Jantar</text>
+          <text x="340" y="260" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Cozinha</text>
+          <rect x="370" y="25" width="80" height="80" fill="rgba(13,255,153,0.06)" stroke="#BEC4C2" stroke-width="0.5"/>
+          <text x="410" y="70" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Varanda</text>
+          <g font-family="Nunito Sans" font-size="11" fill="#3D403F" font-weight="700" text-anchor="middle">
+            <text x="240" y="18">15,40 m</text>
+            <text transform="rotate(90)" x="180" y="-456">11,80 m</text>
+          </g>
+        </svg>
+      </div>
+      <div class="tipologias__info">
+        <h3>2 quartos</h3>
+        <div class="tipologias__specs">
+          <div><div class="tipologias__spec-num">68</div><div class="tipologias__spec-label">m² privativos</div></div>
+          <div><div class="tipologias__spec-num">02</div><div class="tipologias__spec-label">Quartos</div></div>
+          <div><div class="tipologias__spec-num">01</div><div class="tipologias__spec-label">Suíte</div></div>
+          <div><div class="tipologias__spec-num">01</div><div class="tipologias__spec-label">Vaga</div></div>
+        </div>
+        <ul class="tipologias__roomlist">
+          <li><span>Suíte master</span><span>14.2 m²</span></li>
+          <li><span>Quarto 2</span><span>10.8 m²</span></li>
+          <li><span>Living + jantar</span><span>22.6 m²</span></li>
+          <li><span>Cozinha</span><span>8.4 m²</span></li>
+          <li><span>Banheiro social</span><span>4.2 m²</span></li>
+          <li><span>Varanda gourmet</span><span>8.8 m²</span></li>
+        </ul>
+        <div class="tipologias__price">
+          <div class="tipologias__price-label">A partir de</div>
+          <div class="tipologias__price-value">R$ <strong>1.280</strong>.000</div>
+        </div>
+        <a href="https://market-uat.housemap.com.br/e/gorges-residence?planta=2q&ref=plantas" class="tipologias__cta-link" target="_blank" rel="noopener">
+          Ver unidades disponíveis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3 QUARTOS -->
+    <div class="tipologias__panel" id="panel-3q">
+      <div class="tipologias__draw">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <rect width="480" height="360" fill="#FAF8F2"/>
+          <rect x="25" y="20" width="430" height="320" fill="none" stroke="#3D403F" stroke-width="1.2"/>
+          <line x1="200" y1="20" x2="200" y2="340" stroke="#BEC4C2" stroke-width="0.8"/>
+          <line x1="25" y1="130" x2="200" y2="130" stroke="#BEC4C2" stroke-width="0.8"/>
+          <line x1="25" y1="240" x2="200" y2="240" stroke="#BEC4C2" stroke-width="0.8"/>
+          <line x1="200" y1="185" x2="455" y2="185" stroke="#BEC4C2" stroke-width="0.8"/>
+          <text x="112" y="80" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Suíte master</text>
+          <text x="112" y="188" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Quarto 2</text>
+          <text x="112" y="296" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Quarto 3</text>
+          <text x="340" y="105" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Living + Jantar</text>
+          <text x="340" y="270" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Cozinha + Serviço</text>
+          <rect x="375" y="20" width="80" height="90" fill="rgba(13,255,153,0.06)" stroke="#BEC4C2" stroke-width="0.5"/>
+          <text x="415" y="70" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Varanda</text>
+          <g font-family="Nunito Sans" font-size="11" fill="#3D403F" font-weight="700" text-anchor="middle">
+            <text x="240" y="14">17,20 m</text>
+            <text transform="rotate(90)" x="180" y="-462">13,40 m</text>
+          </g>
+        </svg>
+      </div>
+      <div class="tipologias__info">
+        <h3>3 quartos</h3>
+        <div class="tipologias__specs">
+          <div><div class="tipologias__spec-num">98</div><div class="tipologias__spec-label">m² privativos</div></div>
+          <div><div class="tipologias__spec-num">03</div><div class="tipologias__spec-label">Quartos</div></div>
+          <div><div class="tipologias__spec-num">02</div><div class="tipologias__spec-label">Suítes</div></div>
+          <div><div class="tipologias__spec-num">02</div><div class="tipologias__spec-label">Vagas</div></div>
+        </div>
+        <ul class="tipologias__roomlist">
+          <li><span>Suíte master c/ closet</span><span>18.6 m²</span></li>
+          <li><span>Suíte 2</span><span>12.4 m²</span></li>
+          <li><span>Quarto 3</span><span>10.2 m²</span></li>
+          <li><span>Living + jantar</span><span>28.8 m²</span></li>
+          <li><span>Cozinha</span><span>10.6 m²</span></li>
+          <li><span>Varanda gourmet</span><span>12.4 m²</span></li>
+          <li><span>Lavabo + A. serviço</span><span>5.8 m²</span></li>
+        </ul>
+        <div class="tipologias__price">
+          <div class="tipologias__price-label">A partir de</div>
+          <div class="tipologias__price-value">R$ <strong>1.890</strong>.000</div>
+        </div>
+        <a href="https://market-uat.housemap.com.br/e/gorges-residence?planta=3q&ref=plantas" class="tipologias__cta-link" target="_blank" rel="noopener">
+          Ver unidades disponíveis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- COBERTURA -->
+    <div class="tipologias__panel" id="panel-cobertura">
+      <div class="tipologias__draw">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <rect width="480" height="360" fill="#FAF8F2"/>
+          <!-- lower level -->
+          <rect x="25" y="190" width="430" height="150" fill="none" stroke="#3D403F" stroke-width="1.2"/>
+          <!-- upper level -->
+          <rect x="25" y="20" width="430" height="160" fill="none" stroke="#3D403F" stroke-width="1.2" stroke-dasharray="6 3"/>
+          <text x="240" y="10" font-family="Nunito Sans" font-size="8" fill="#0DFF99" text-anchor="middle" font-weight="700" letter-spacing="2">PISO SUPERIOR</text>
+          <text x="240" y="183" font-family="Nunito Sans" font-size="8" fill="#3D403F" text-anchor="middle" font-weight="700" letter-spacing="2">PISO INFERIOR</text>
+          <line x1="240" y1="20" x2="240" y2="180" stroke="#BEC4C2" stroke-width="0.6"/>
+          <text x="130" y="105" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Suíte master</text>
+          <text x="350" y="80" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Suíte 2</text>
+          <text x="350" y="140" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Terraço privativo</text>
+          <line x1="240" y1="190" x2="240" y2="340" stroke="#BEC4C2" stroke-width="0.6"/>
+          <text x="130" y="270" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Living + Jantar</text>
+          <text x="350" y="250" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Cozinha gourmet</text>
+          <text x="350" y="310" font-family="Nunito Sans" font-size="9" fill="#838A88" text-anchor="middle">Lavabo + Serviço</text>
+          <g font-family="Nunito Sans" font-size="10" fill="#3D403F" font-weight="700" text-anchor="middle">
+            <text transform="rotate(90)" x="270" y="-462">Duplex · 2 pavimentos</text>
+          </g>
+        </svg>
+      </div>
+      <div class="tipologias__info">
+        <h3>Cobertura duplex</h3>
+        <div class="tipologias__specs">
+          <div><div class="tipologias__spec-num">186</div><div class="tipologias__spec-label">m² privativos</div></div>
+          <div><div class="tipologias__spec-num">03</div><div class="tipologias__spec-label">Suítes</div></div>
+          <div><div class="tipologias__spec-num">01</div><div class="tipologias__spec-label">Terraço privativo</div></div>
+          <div><div class="tipologias__spec-num">03</div><div class="tipologias__spec-label">Vagas</div></div>
+        </div>
+        <ul class="tipologias__roomlist">
+          <li><span>Suíte master c/ closet e hidro</span><span>28.4 m²</span></li>
+          <li><span>Suíte 2</span><span>16.2 m²</span></li>
+          <li><span>Suíte 3 / home office</span><span>14.8 m²</span></li>
+          <li><span>Living + jantar</span><span>42.6 m²</span></li>
+          <li><span>Cozinha gourmet</span><span>16.4 m²</span></li>
+          <li><span>Terraço panorâmico</span><span>38.2 m²</span></li>
+          <li><span>Lavabo + A. serviço</span><span>8.6 m²</span></li>
+        </ul>
+        <div class="tipologias__price">
+          <div class="tipologias__price-label">A partir de</div>
+          <div class="tipologias__price-value">R$ <strong>3.200</strong>.000</div>
+        </div>
+        <a href="https://market-uat.housemap.com.br/e/gorges-residence?planta=cobertura&ref=plantas" class="tipologias__cta-link" target="_blank" rel="noopener">
+          Ver unidades disponíveis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PAVIMENTOS — grade de andares
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="pavimentos section" id="pavimentos" data-screen-label="06 Pavimentos">
+  <div class="container">
+    <div class="pavimentos__head">
+      <div>
+        <div class="eyebrow" style="color:rgba(240,237,229,.66)"><span class="dot"></span>Disponibilidade</div>
+        <h2>Pavimentos e <em>unidades.</em></h2>
+      </div>
+      <p>
+        Visualize a disponibilidade por andar em cada torre.
+        Selecione uma unidade para ver detalhes no Market.
+      </p>
+    </div>
+
+    <div class="pavimentos__legend">
+      <div class="pavimentos__legend-item"><div class="pavimentos__legend-dot disponivel"></div>Disponível</div>
+      <div class="pavimentos__legend-item"><div class="pavimentos__legend-dot reservado"></div>Reservado</div>
+      <div class="pavimentos__legend-item"><div class="pavimentos__legend-dot vendido"></div>Vendido</div>
+    </div>
+
+    <div class="pavimentos__tower-grid" id="towerGrid"></div>
+
+    <div class="pavimentos__summary">
+      <div class="pavimentos__summary-item">
+        <div class="pavimentos__summary-num" id="countDisp">0</div>
+        <div class="pavimentos__summary-label">Disponíveis</div>
+      </div>
+      <div class="pavimentos__summary-item">
+        <div class="pavimentos__summary-num" id="countRes">0</div>
+        <div class="pavimentos__summary-label">Reservados</div>
+      </div>
+      <div class="pavimentos__summary-item">
+        <div class="pavimentos__summary-num" id="countVend">0</div>
+        <div class="pavimentos__summary-label">Vendidos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ÁREAS COMUNS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="areas-comuns section" id="lazer" data-screen-label="07 Lazer">
+  <div class="container">
+    <div class="areas-comuns__head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Lazer</div>
+        <h2>Áreas <em>comuns.</em></h2>
+      </div>
+      <p>
+        2.400 m² de lazer distribuídos em quatro pavimentos —
+        do térreo ao rooftop, sem sair do condomínio.
+      </p>
+    </div>
+
+    <div class="areas-comuns__grid">
+      <div class="areas-comuns__item">
+        <div class="areas-comuns__photo" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="areas-comuns__caption">
+          <h3>Piscina adulto e infantil</h3>
+          <p>Deck molhado, raia de 25 m e piscina infantil aquecida com solário integrado.</p>
+        </div>
+      </div>
+      <div class="areas-comuns__item">
+        <div class="areas-comuns__photo" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="areas-comuns__caption">
+          <h3>Academia completa</h3>
+          <p>Equipamentos Technogym, sala de spinning, área funcional e sauna a vapor.</p>
+        </div>
+      </div>
+      <div class="areas-comuns__item">
+        <div class="areas-comuns__photo" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="areas-comuns__caption">
+          <h3>Coworking</h3>
+          <p>Estações individuais, sala de reunião para 8 e cabines telefônicas acústicas.</p>
+        </div>
+      </div>
+      <div class="areas-comuns__item">
+        <div class="areas-comuns__photo" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="areas-comuns__caption">
+          <h3>Salão de festas</h3>
+          <p>Capacidade para 80 pessoas, cozinha de apoio, sistema de som e iluminação cênica.</p>
+        </div>
+      </div>
+      <div class="areas-comuns__item">
+        <div class="areas-comuns__photo" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="areas-comuns__caption">
+          <h3>Playground</h3>
+          <p>Brinquedoteca climatizada e playground externo com piso emborrachado e sombra natural.</p>
+        </div>
+      </div>
+      <div class="areas-comuns__item">
+        <div class="areas-comuns__photo" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="areas-comuns__caption">
+          <h3>Rooftop bar</h3>
+          <p>Bar panorâmico no 29º andar com infinity pool, lounge e vista 360° para o mar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     FICHA TÉCNICA
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="ficha section" data-screen-label="08 Ficha Técnica">
+  <div class="container">
+    <div class="ficha__grid">
+      <div class="ficha__lead">
+        <div class="eyebrow"><span class="dot"></span>Ficha técnica</div>
+        <h2>Dados do <em>empreendimento.</em></h2>
+        <p>
+          Informações oficiais conforme memorial descritivo registrado.
+          Consulte o incorporador para dados atualizados.
+        </p>
+      </div>
+      <div class="ficha__list">
+        <div class="ficha__item">
+          <div class="ficha__item-label">Incorporadora<em>Responsável pelo empreendimento</em></div>
+          <div class="ficha__item-value">Gorges Incorporadora</div>
+        </div>
+        <div class="ficha__item">
+          <div class="ficha__item-label">Projeto arquitetônico</div>
+          <div class="ficha__item-value">Maestri Arquitetos</div>
+        </div>
+        <div class="ficha__item">
+          <div class="ficha__item-label">Previsão de entrega<em>Sujeita a alterações</em></div>
+          <div class="ficha__item-value">Dezembro 2027</div>
+        </div>
+        <div class="ficha__item">
+          <div class="ficha__item-label">Registro de incorporação</div>
+          <div class="ficha__item-value">R-4.218/2025</div>
+        </div>
+        <div class="ficha__item">
+          <div class="ficha__item-label">Torres</div>
+          <div class="ficha__item-value">2 (Norte e Sul)</div>
+        </div>
+        <div class="ficha__item">
+          <div class="ficha__item-label">Pavimentos por torre</div>
+          <div class="ficha__item-value">28 + cobertura</div>
+        </div>
+        <div class="ficha__item">
+          <div class="ficha__item-label">Total de unidades</div>
+          <div class="ficha__item-value">224 apartamentos</div>
+        </div>
+        <div class="ficha__item">
+          <div class="ficha__item-label">Área de lazer</div>
+          <div class="ficha__item-value">2.400 m²</div>
+        </div>
+        <div class="ficha__item">
+          <div class="ficha__item-label">Memorial descritivo</div>
+          <div class="ficha__item-value"><a href="#">Consultar PDF</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     NUMBERS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="numbers section--tight" data-screen-label="09 Numbers">
+  <div class="container">
+    <div class="numbers__inner">
+      <div class="number">
+        <div class="number__num">224</div>
+        <div class="number__label">Apartamentos</div>
+      </div>
+      <div class="number">
+        <div class="number__num">2.4<em>mil m²</em></div>
+        <div class="number__label">Área de lazer</div>
+      </div>
+      <div class="number">
+        <div class="number__num">29<em>º</em></div>
+        <div class="number__label">Rooftop bar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LOCALIZAÇÃO
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="location section" id="localizacao" data-screen-label="10 Location">
+  <div class="container">
+    <div class="location__grid">
+      <div class="location__lead">
+        <div class="eyebrow"><span class="dot"></span>Localização</div>
+        <h2>Barra, <em>Salvador.</em></h2>
+        <p>
+          Na orla mais icônica de Salvador, a 200 metros
+          da praia e com acesso direto à Av. Oceânica.
+        </p>
+        <div class="location__address">
+          <strong>Av. Oceânica, 3.280</strong>
+          Barra — Salvador, BA<br>
+          CEP 40140-130
+        </div>
+        <ul class="location__nearby">
+          <li><span class="num">01</span><span class="name">Farol da Barra<em>Cartão-postal, museu e praia</em></span><span class="dist">400 m</span></li>
+          <li><span class="num">02</span><span class="name">Shopping Barra<em>Compras, cinema, gastronomia</em></span><span class="dist">1.2 km</span></li>
+          <li><span class="num">03</span><span class="name">Pelourinho<em>Centro histórico, patrimônio UNESCO</em></span><span class="dist">5.8 km</span></li>
+          <li><span class="num">04</span><span class="name">Colégio Anchieta<em>Ensino fundamental e médio</em></span><span class="dist">1.5 km</span></li>
+          <li><span class="num">05</span><span class="name">Hospital Português<em>Emergência 24h</em></span><span class="dist">3.2 km</span></li>
+        </ul>
+      </div>
+
+      <div class="location__map" id="mapContainer" style="min-height:500px;aspect-ratio:auto;border-radius:0;overflow:hidden;position:relative">
+        <div class="location__map-controls">
+          <button class="map-view-btn active" data-view="3d">3D</button>
+          <button class="map-view-btn" data-view="2d">2D</button>
+          <button class="map-view-btn" data-view="satellite">Satélite</button>
+        </div>
+        <div class="location__map-badge">
+          <span class="pin-dot-inline"></span>
+          <div>
+            <strong>Gorges Residence</strong>
+            <span>Av. Oceânica, 3.280 — Salvador/BA</span>
+          </div>
+        </div>
+      </div>
+      <div class="location__map-links">
+        <a href="https://www.google.com/maps?q=-13.0089,-38.5325" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          Abrir no Google Maps
+        </a>
+        <a href="https://www.google.com/maps?q=-13.0089,-38.5325" target="_blank" rel="noopener" style="color:var(--casa-muted)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Ver mapa ampliado
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CTA
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="cta-predio" id="contato" data-screen-label="11 CTA">
+  <div class="cta-predio__bg" aria-hidden="true"></div>
+  <div class="cta-predio__inner">
+    <div class="eyebrow"><span class="dot" style="background:var(--casa-mint)"></span>Próximo passo</div>
+    <h2>Compre seu apartamento no <em>Gorges Residence.</em></h2>
+    <p>
+      Acesse o Market Housemap para escolher seu andar e tipologia,
+      personalizar acabamentos e iniciar sua proposta de compra.
+    </p>
+    <a href="https://market-uat.housemap.com.br/e/gorges-residence?ref=cta" class="cta-predio__btn" target="_blank" rel="noopener">
+      <span>Comprar apartamento</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+    <div class="cta-predio__sub">ou ligue <a href="tel:+557133001234">+55 71 3300 1234</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     FOOTER
+     ═════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">
+          <img src="logo-mono-white.svg" alt="Housemap" style="height:48px;width:auto;display:block">
+        </div>
+        <p class="footer__tag">
+          Imóveis curados, descritos como deveriam ser:
+          com cuidado, em português claro, sem jargão.
+        </p>
+      </div>
+      <div class="footer__col">
+        <h4>O empreendimento</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#tipologias">Tipologias</a></li>
+          <li><a href="#pavimentos">Pavimentos</a></li>
+          <li><a href="#lazer">Lazer</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Gorges</h4>
+        <ul>
+          <li><a href="#">Empreendimentos</a></li>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+          <li><a href="#">Imprensa</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:vendas@gorges.com.br">vendas@gorges.com.br</a></li>
+          <li><a href="tel:+557133001234">+55 71 3300 1234</a></li>
+          <li><a href="#">@gorgesincorp</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div>© 2026 Gorges Incorporadora Ltda. — CNPJ 52.789.123/0001-45 · Powered by Housemap</div>
+      <div><a href="#">Privacidade</a> · <a href="#">Termos</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile bar -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar__info">
+    <div class="sticky-bar__name">Gorges Residence</div>
+    <div class="sticky-bar__price">A partir de R$ 850 mil</div>
+  </div>
+  <a href="https://market-uat.housemap.com.br/e/gorges-residence?ref=sticky" class="sticky-bar__btn" target="_blank" rel="noopener">Comprar</a>
+</div>
+
+<script>
+(() => {
+  /* ── Nav scroll ── */
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.nav');
+    const sentinel = document.querySelector('.nav-sentinel');
+    const stickyBar = document.getElementById('stickyBar');
+    if (nav && sentinel) {
+      const io = new IntersectionObserver(([entry]) => {
+        const scrolled = !entry.isIntersecting;
+        nav.classList.toggle('is-scrolled', scrolled);
+        if (stickyBar) stickyBar.classList.toggle('visible', scrolled);
+      }, { rootMargin: '-80px 0px 0px 0px', threshold: 0 });
+      io.observe(sentinel);
+    }
+  });
+
+  /* ── Hamburger ── */
+  const hamburger = document.getElementById('navHamburger');
+  const drawer = document.getElementById('navDrawer');
+  if (hamburger && drawer) {
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('is-open');
+      drawer.classList.toggle('is-open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('is-open');
+        drawer.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  /* ── Tipologia tabs ── */
+  const tabs = document.querySelectorAll('.tipologias__tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      tab.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.tipologias__panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('panel-' + tab.dataset.tab);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  /* ── Pavimentos grid (procedural) ── */
+  const towerGrid = document.getElementById('towerGrid');
+  if (towerGrid) {
+    const towers = ['Torre Norte', 'Torre Sul'];
+    const floors = 14; // show top 14 floors (15–28)
+    const unitsPerFloor = 4;
+    const statuses = ['disponivel', 'disponivel', 'disponivel', 'reservado', 'vendido'];
+    let dCount = 0, rCount = 0, vCount = 0;
+
+    towers.forEach(name => {
+      const col = document.createElement('div');
+      col.className = 'pavimentos__tower';
+      col.innerHTML = `<h3>${name}</h3>`;
+      const grid = document.createElement('div');
+      grid.className = 'pavimentos__floor-grid';
+
+      for (let f = floors; f >= 1; f--) {
+        const floorNum = f + 14;
+        const label = document.createElement('div');
+        label.className = 'pavimentos__floor-label';
+        label.textContent = floorNum + 'º';
+        grid.appendChild(label);
+
+        for (let u = 0; u < unitsPerFloor; u++) {
+          const unit = document.createElement('div');
+          const hash = ((f * 7 + u * 13 + name.charCodeAt(6)) % statuses.length);
+          const status = statuses[hash];
+          unit.className = `pavimentos__unit ${status}`;
+          const typeLabel = ['ST', '2Q', '3Q', 'CB'][u];
+          unit.textContent = typeLabel;
+          if (status === 'disponivel') { dCount++; unit.title = `${floorNum}º andar · ${typeLabel} · Disponível`; }
+          else if (status === 'reservado') { rCount++; unit.title = `${floorNum}º andar · ${typeLabel} · Reservado`; }
+          else { vCount++; unit.title = `${floorNum}º andar · ${typeLabel} · Vendido`; }
+          grid.appendChild(unit);
+        }
+      }
+      col.appendChild(grid);
+      towerGrid.appendChild(col);
+    });
+
+    document.getElementById('countDisp').textContent = dCount;
+    document.getElementById('countRes').textContent = rCount;
+    document.getElementById('countVend').textContent = vCount;
+  }
+
+  /* ── Mapbox GL map ── */
+  const MAPBOX_TOKEN = 'pk.eyJ1IjoiaG91c2VtYXAtZGVtbyIsImEiOiJjbHh5OTl5OHIwMDFqMnFzOGt6NjV6Y3FnIn0.placeholder';
+  const LNG = -38.5325, LAT = -13.0089;
+
+  function initMap() {
+    const container = document.getElementById('mapContainer');
+    if (!container || typeof mapboxgl === 'undefined') return;
+    mapboxgl.accessToken = MAPBOX_TOKEN;
+
+    const map = new mapboxgl.Map({
+      container: 'mapContainer',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      center: [LNG, LAT],
+      zoom: 15,
+      pitch: 55,
+      bearing: -20,
+      antialias: true,
+      attributionControl: false
+    });
+
+    map.addControl(new mapboxgl.NavigationControl({ showCompass: true }), 'top-right');
+
+    const markerEl = document.createElement('div');
+    markerEl.style.cssText = 'width:20px;height:20px;border-radius:50%;background:#0DFF99;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);';
+    new mapboxgl.Marker({ element: markerEl }).setLngLat([LNG, LAT]).addTo(map);
+
+    const pois = [
+      { name: 'Shopping Barra', lng: -38.527, lat: -13.005 },
+      { name: 'Pelourinho', lng: -38.510, lat: -12.973 },
+      { name: 'Hospital Português', lng: -38.520, lat: -13.000 },
+    ];
+    pois.forEach(poi => {
+      const el = document.createElement('div');
+      el.style.cssText = 'width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid rgba(255,255,255,.5);box-shadow:0 1px 4px rgba(0,0,0,.3);';
+      new mapboxgl.Marker({ element: el }).setLngLat([poi.lng, poi.lat]).addTo(map);
+    });
+
+    const styles = {
+      '3d': { style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json', pitch: 55 },
+      '2d': { style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json', pitch: 0 },
+      'satellite': { style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json', pitch: 0 },
+    };
+
+    container.querySelectorAll('.map-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        container.querySelectorAll('.map-view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const s = styles[btn.dataset.view];
+        map.setStyle(s.style);
+        map.easeTo({ pitch: s.pitch, duration: 800 });
+        map.once('style.load', () => {
+          new mapboxgl.Marker({ element: markerEl.cloneNode(true) }).setLngLat([LNG, LAT]).addTo(map);
+        });
+      });
+    });
+  }
+
+  const mapObs = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { initMap(); mapObs.disconnect(); }
+  }, { rootMargin: '200px' });
+  const mc = document.getElementById('mapContainer');
+  if (mc) mapObs.observe(mc);
+})();
+</script>
+
+</body>
+</html>

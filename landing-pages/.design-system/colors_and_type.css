@@ -1,0 +1,509 @@
+/* ──────────────────────────────────────────────────────────────────
+   Housemap Design System — Tokens (Foundations)
+
+   Source of truth: Figma → Foundations page (Colors, Typography,
+   Shadows, Radius, Stroke, Space, Scale).
+
+   Single typeface: Nunito Sans.
+   Primitives are named to mirror the Figma scales 1:1.
+   Semantic tokens (--hm-fg, --hm-bg, --hm-insight-*) re-map to
+   the primitives so existing UI continues to work.
+   ────────────────────────────────────────────────────────────────── */
+
+/* ──────────────────────────────────────────────────────────────────
+   Brand typeface — Nunito Sans
+   Self-hosted .ttf files in /fonts. Paths are resolved relative to
+   THIS stylesheet (colors_and_type.css at project root), so any
+   page that links it — including nested pages in /ui_kits/* and
+   /preview/* — gets the same fonts without further configuration.
+   ────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('fonts/NunitoSans-ExtraLight.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url('fonts/NunitoSans-ExtraLightItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/NunitoSans-Light.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/NunitoSans-LightItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/NunitoSans-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/NunitoSans-Italic.ttf') format('truetype'),
+       url('fonts/NunitoSans-RegularItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/NunitoSans-SemiBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/NunitoSans-SemiBoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/NunitoSans-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/NunitoSans-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('fonts/NunitoSans-ExtraBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url('fonts/NunitoSans-ExtraBoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/NunitoSans-Black.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/NunitoSans-BlackItalic.ttf') format('truetype');
+}
+
+:root {
+  /* ════════════════════════════════════════════════════════════════
+     PRIMITIVES — COLOR
+     Figma scales: Green 100→500, Black/Concrete 100→500, Pink/Red 100→500
+     ════════════════════════════════════════════════════════════════ */
+
+  /* Green — primary brand accent (mint). 300 is the signature. */
+  --hm-green-100: #CEFFEA;
+  --hm-green-200: #9EFFD6;
+  --hm-green-300: #0DFF99;
+  --hm-green-400: #0BE589;
+  --hm-green-500: #07995B;
+
+  /* Status semantics — used by timelines, badges, and validation. */
+  --hm-status-check: #65E226;   /* Basic/Green Check */
+  --hm-status-warn:  #F2B842;   /* Basic/Yellow Warn */
+  --hm-status-error: #E66B6B;   /* Basic/Red Error */
+
+  /* Black / Concrete — warm-grey neutrals. 500 is ink, 100 is the lightest surface. */
+  --hm-concrete-100: #FAFCFC;
+  --hm-concrete-200: #F0F5F3;
+  --hm-concrete-300: #BEC4C2;
+  --hm-concrete-400: #838A88;
+  --hm-concrete-500: #3D403F;
+
+  /* Pink / Red — danger / destructive. */
+  --hm-pink-100: #F9BFCC;
+  --hm-pink-200: #F47F9A;
+  --hm-pink-300: #ED2B57;
+  --hm-pink-400: #D5264E;
+  --hm-pink-500: #BD2245;
+
+  /* Pure white is sometimes needed against Concrete-100. */
+  --hm-white: #FFFFFF;
+
+  /* ════════════════════════════════════════════════════════════════
+     PRIMITIVES — RADIUS  (Fundamentals/Radius)
+     ════════════════════════════════════════════════════════════════ */
+  --hm-radius-0:    0px;
+  --hm-radius-2:    2px;
+  --hm-radius-4:    4px;
+  --hm-radius-8:    8px;
+  --hm-radius-16:  16px;
+  --hm-radius-20:  20px;
+  --hm-radius-24:  24px;
+  --hm-radius-1000: 1000px; /* Full / pill */
+
+  /* ════════════════════════════════════════════════════════════════
+     PRIMITIVES — STROKE  (Fundamentals/Stroke)
+     ════════════════════════════════════════════════════════════════ */
+  --hm-stroke-0:   0px;
+  --hm-stroke-0_5: 0.5px;
+  --hm-stroke-1:   1px;
+  --hm-stroke-1_5: 1.5px;
+  --hm-stroke-2:   2px;
+  --hm-stroke-2_5: 2.5px;
+  --hm-stroke-4:   4px;
+
+  /* ════════════════════════════════════════════════════════════════
+     PRIMITIVES — SPACE  (Fundamentals/Space)
+     Positive scale + negative offsets.
+     ════════════════════════════════════════════════════════════════ */
+  --hm-space-0:    0px;
+  --hm-space-2:    2px;
+  --hm-space-4:    4px;
+  --hm-space-8:    8px;
+  --hm-space-12:  12px;
+  --hm-space-16:  16px;
+  --hm-space-20:  20px;
+  --hm-space-24:  24px;
+  --hm-space-32:  32px;
+  --hm-space-40:  40px;
+  --hm-space-48:  48px;
+  --hm-space-56:  56px;
+  --hm-space-64:  64px;
+  --hm-space-72:  72px;
+
+  --hm-space-neg-2:   -2px;
+  --hm-space-neg-4:   -4px;
+  --hm-space-neg-8:   -8px;
+  --hm-space-neg-12: -12px;
+  --hm-space-neg-16: -16px;
+  --hm-space-neg-20: -20px;
+  --hm-space-neg-24: -24px;
+
+  /* ════════════════════════════════════════════════════════════════
+     PRIMITIVES — SCALE  (Fundamentals/Scale)
+     For element sizes: icons, avatars, hit-targets.
+     ════════════════════════════════════════════════════════════════ */
+  --hm-scale-0:    0px;
+  --hm-scale-2:    2px;
+  --hm-scale-4:    4px;
+  --hm-scale-8:    8px;
+  --hm-scale-12:  12px;
+  --hm-scale-16:  16px;
+  --hm-scale-20:  20px;
+  --hm-scale-24:  24px;
+  --hm-scale-32:  32px;
+  --hm-scale-40:  40px;
+  --hm-scale-48:  48px;
+  --hm-scale-56:  56px;
+  --hm-scale-64:  64px;
+  --hm-scale-72:  72px;
+  --hm-scale-80:  80px;
+  --hm-scale-88:  88px;
+
+  /* ════════════════════════════════════════════════════════════════
+     PRIMITIVES — SHADOW
+     Figma defines a single base "Shadow Down" token. The Modal and
+     Highlight elevations are derived (proportionally heavier blur/
+     offset, mint ring for highlight).
+     ════════════════════════════════════════════════════════════════ */
+  --hm-shadow-down:
+    0  2px  8px 0 rgba(107, 109, 112, 0.08),
+    0 32px 48px 0 rgba(131, 138, 136, 0.08);
+
+  --hm-shadow-modal:
+    0   4px  16px 0 rgba(107, 109, 112, 0.12),
+    0  48px  72px 0 rgba(131, 138, 136, 0.12);
+
+  --hm-shadow-highlight:
+    0 0 0 2px rgba(13, 255, 153, 0.32),
+    0  2px  8px 0 rgba(107, 109, 112, 0.08),
+    0 32px 48px 0 rgba(131, 138, 136, 0.12);
+
+  /* ════════════════════════════════════════════════════════════════
+     PRIMITIVES — TYPOGRAPHY
+     Single family: Nunito Sans. Weights 600 (semibold) and 700 (bold)
+     are the canonical Figma weights; we keep 300/400/500 available
+     for body and lighter UI.
+     ════════════════════════════════════════════════════════════════ */
+  --hm-font-sans: 'Nunito Sans', system-ui, -apple-system, "Segoe UI",
+                  Roboto, Helvetica, Arial, sans-serif;
+
+  --hm-fw-light:    300;
+  --hm-fw-regular:  400;
+  --hm-fw-medium:   500;
+  --hm-fw-semibold: 600;
+  --hm-fw-bold:     700;
+
+  /* Per-style tokens — name = Figma token name, "100" = semibold (600),
+     "200" = bold (700). */
+
+  /* Page  — 40 / 48 */
+  --hm-page-size: 40px;        --hm-page-line: 48px;
+  --hm-page-100-weight: 600;   --hm-page-200-weight: 700;
+
+  /* Title / Medium  — 26 / 30 */
+  --hm-title-md-size: 26px;    --hm-title-md-line: 30px;
+  --hm-title-md-100-weight: 600;  --hm-title-md-200-weight: 700;
+
+  /* Title / Small  — 22 / 24 */
+  --hm-title-sm-size: 22px;    --hm-title-sm-line: 24px;
+  --hm-title-sm-100-weight: 600;  --hm-title-sm-200-weight: 700;
+
+  /* Subtitle  — 18 / 20 */
+  --hm-subtitle-size: 18px;    --hm-subtitle-line: 20px;
+  --hm-subtitle-100-weight: 600;  --hm-subtitle-200-weight: 700;
+
+  /* Body Tex / Large  — 16 / 24 */
+  --hm-body-lg-size: 16px;     --hm-body-lg-line: 24px;
+  --hm-body-lg-100-weight: 600;   --hm-body-lg-200-weight: 700;
+
+  /* Body Tex / Medium  — 14 / 20 */
+  --hm-body-md-size: 14px;     --hm-body-md-line: 20px;
+  --hm-body-md-100-weight: 600;   --hm-body-md-200-weight: 700;
+
+  /* Label / Large  — 16 / 18 */
+  --hm-label-lg-size: 16px;    --hm-label-lg-line: 18px;
+  --hm-label-lg-100-weight: 600;  --hm-label-lg-200-weight: 700;
+
+  /* Label / Medium  — 14 / 16 */
+  --hm-label-md-size: 14px;    --hm-label-md-line: 16px;
+  --hm-label-md-100-weight: 600;  --hm-label-md-200-weight: 700;
+
+  /* Label / Small  — 12 / 14 */
+  --hm-label-sm-size: 12px;    --hm-label-sm-line: 14px;
+  --hm-label-sm-100-weight: 600;  --hm-label-sm-200-weight: 700;
+
+  /* Legend / Medium 200  — 12 / 16, bold, centered */
+  --hm-legend-size: 12px;      --hm-legend-line: 16px;
+  --hm-legend-weight: 700;
+
+  /* ════════════════════════════════════════════════════════════════
+     SEMANTIC TOKENS  (re-map to primitives — keep existing names)
+     ════════════════════════════════════════════════════════════════ */
+
+  /* Foreground (text + icons) */
+  --hm-fg:         var(--hm-concrete-500);
+  --hm-fg-strong:  var(--hm-concrete-500);
+  --hm-fg-muted:   var(--hm-concrete-400);
+  --hm-fg-subtle:  var(--hm-concrete-300);
+  --hm-fg-faint:   var(--hm-concrete-300);
+  --hm-fg-on-dark: var(--hm-concrete-100);
+
+  /* Background (surfaces) */
+  --hm-bg:         var(--hm-white);
+  --hm-bg-soft:    var(--hm-concrete-100);
+  --hm-bg-muted:   var(--hm-concrete-100);
+  --hm-bg-alt:     var(--hm-concrete-200);
+  --hm-bg-cool:    var(--hm-concrete-200);
+  --hm-bg-accent:  var(--hm-concrete-200);
+  --hm-bg-ink:     var(--hm-concrete-500);
+
+  /* Borders */
+  --hm-border:        var(--hm-concrete-200);
+  --hm-border-strong: var(--hm-concrete-300);
+  --hm-border-ink:    var(--hm-concrete-500);
+
+  /* Brand / accent (legacy aliases) */
+  --hm-green:        var(--hm-green-300);
+  --hm-green-strong: var(--hm-green-400);
+  --hm-green-shade:  var(--hm-green-400);
+  --hm-green-dark:   var(--hm-green-500);
+  --hm-green-ink:    var(--hm-green-300);
+
+  /* Danger (legacy aliases) */
+  --hm-danger:        var(--hm-pink-300);
+  --hm-danger-strong: var(--hm-pink-500);
+  --hm-danger-mid:    var(--hm-pink-400);
+  --hm-danger-soft:   var(--hm-pink-200);
+  --hm-danger-tint:   var(--hm-pink-100);
+
+  /* Alert — kept warm-coral, not in core Figma palette */
+  --hm-alert: #FF6161;
+
+  /* Insight system (carries over from product codebase) */
+  --hm-insight-opportunity:      hsl(38, 92%, 50%);
+  --hm-insight-opportunity-soft: hsl(38, 92%, 95%);
+  --hm-insight-trending:         hsl(221, 83%, 53%);
+  --hm-insight-trending-soft:    hsl(221, 83%, 95%);
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   BASE
+   ────────────────────────────────────────────────────────────────── */
+html, body {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-body-md-size);
+  line-height: var(--hm-body-md-line);
+  color: var(--hm-fg);
+  background: var(--hm-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+/* ──────────────────────────────────────────────────────────────────
+   TYPOGRAPHY UTILITY CLASSES (1:1 with Figma tokens)
+
+   Naming pattern: .hm-{token}   → 100 / semibold (default)
+                   .hm-{token}-bold → 200 / bold
+   ────────────────────────────────────────────────────────────────── */
+
+/* Page */
+.hm-page,
+.hm-page-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-page-size);
+  line-height: var(--hm-page-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-page      { font-weight: var(--hm-page-100-weight); }
+.hm-page-bold { font-weight: var(--hm-page-200-weight); }
+
+/* Title / Medium */
+.hm-title-md,
+.hm-title-md-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-title-md-size);
+  line-height: var(--hm-title-md-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-title-md      { font-weight: var(--hm-title-md-100-weight); }
+.hm-title-md-bold { font-weight: var(--hm-title-md-200-weight); }
+
+/* Title / Small */
+.hm-title-sm,
+.hm-title-sm-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-title-sm-size);
+  line-height: var(--hm-title-sm-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-title-sm      { font-weight: var(--hm-title-sm-100-weight); }
+.hm-title-sm-bold { font-weight: var(--hm-title-sm-200-weight); }
+
+/* Subtitle */
+.hm-subtitle,
+.hm-subtitle-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-subtitle-size);
+  line-height: var(--hm-subtitle-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-subtitle      { font-weight: var(--hm-subtitle-100-weight); }
+.hm-subtitle-bold { font-weight: var(--hm-subtitle-200-weight); }
+
+/* Body Tex / Large */
+.hm-body-lg,
+.hm-body-lg-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-body-lg-size);
+  line-height: var(--hm-body-lg-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-body-lg      { font-weight: var(--hm-body-lg-100-weight); }
+.hm-body-lg-bold { font-weight: var(--hm-body-lg-200-weight); }
+
+/* Body Tex / Medium */
+.hm-body-md,
+.hm-body-md-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-body-md-size);
+  line-height: var(--hm-body-md-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-body-md      { font-weight: var(--hm-body-md-100-weight); }
+.hm-body-md-bold { font-weight: var(--hm-body-md-200-weight); }
+
+/* Label / Large */
+.hm-label-lg,
+.hm-label-lg-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-label-lg-size);
+  line-height: var(--hm-label-lg-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-label-lg      { font-weight: var(--hm-label-lg-100-weight); }
+.hm-label-lg-bold { font-weight: var(--hm-label-lg-200-weight); }
+
+/* Label / Medium */
+.hm-label-md,
+.hm-label-md-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-label-md-size);
+  line-height: var(--hm-label-md-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-label-md      { font-weight: var(--hm-label-md-100-weight); }
+.hm-label-md-bold { font-weight: var(--hm-label-md-200-weight); }
+
+/* Label / Small */
+.hm-label-sm,
+.hm-label-sm-bold {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-label-sm-size);
+  line-height: var(--hm-label-sm-line);
+  color: var(--hm-fg);
+  margin: 0;
+}
+.hm-label-sm      { font-weight: var(--hm-label-sm-100-weight); }
+.hm-label-sm-bold { font-weight: var(--hm-label-sm-200-weight); }
+
+/* Legend / Medium 200 — small centered metadata caption */
+.hm-legend {
+  font-family: var(--hm-font-sans);
+  font-size: var(--hm-legend-size);
+  line-height: var(--hm-legend-line);
+  font-weight: var(--hm-legend-weight);
+  color: var(--hm-fg);
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Default heading mapping (for raw markup). Matches Figma's typical use
+   of these styles: h1 = Page, h2 = Title/Medium, h3 = Title/Small,
+   h4 = Subtitle. */
+h1 { font: var(--hm-page-200-weight)     var(--hm-page-size)/var(--hm-page-line)         var(--hm-font-sans); color: var(--hm-fg); margin: 0; }
+h2 { font: var(--hm-title-md-200-weight) var(--hm-title-md-size)/var(--hm-title-md-line) var(--hm-font-sans); color: var(--hm-fg); margin: 0; }
+h3 { font: var(--hm-title-sm-200-weight) var(--hm-title-sm-size)/var(--hm-title-sm-line) var(--hm-font-sans); color: var(--hm-fg); margin: 0; }
+h4 { font: var(--hm-subtitle-200-weight) var(--hm-subtitle-size)/var(--hm-subtitle-line) var(--hm-font-sans); color: var(--hm-fg); margin: 0; }
+p  { font: var(--hm-body-md-100-weight)  var(--hm-body-md-size)/var(--hm-body-md-line)   var(--hm-font-sans); color: var(--hm-fg); margin: 0; }
+
+/* Helpers */
+.hm-strong { font-weight: var(--hm-fw-bold); }
+.hm-muted  { color: var(--hm-fg-muted); }
+.hm-subtle { color: var(--hm-fg-subtle); }
+.hm-on-dark { color: var(--hm-fg-on-dark); }

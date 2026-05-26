@@ -1,0 +1,292 @@
+/* ──────────────────────────────────────────────────────────────────
+   Casa Jardim — Editorial landing — section styles
+   ────────────────────────────────────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK: METRICS
+   ═════════════════════════════════════════════════════════════════ */
+.metrics {
+  background: var(--casa-paper);
+  border-bottom: 1px solid var(--casa-line);
+}
+.metrics__inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding: 80px 0;
+}
+.metric {
+  padding: 0 var(--casa-gutter-sm);
+  border-left: 1px solid var(--casa-line);
+}
+.metric:first-child { border-left: 0; padding-left: 0; }
+.metric__num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+@media (max-width: 768px) {
+  .metrics__inner { grid-template-columns: repeat(2, 1fr); padding: 56px 0; gap: 56px 0; }
+  .metric { padding: 0 0 0 var(--casa-gutter-sm); }
+  .metric:nth-child(odd) { border-left: 0; padding-left: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK: ABOUT (editorial)
+   Asymmetric two-column with overflowing image and indented text.
+   ═════════════════════════════════════════════════════════════════ */
+.about {
+  position: relative;
+}
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 72px;
+  align-items: start;
+}
+.about__lead .eyebrow { margin-bottom: 32px; }
+.about__lead h2 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: 32px;
+}
+.about__lead h2 em {
+  font-style: italic;
+  font-weight: 300;
+}
+.about__body {
+  display: grid;
+  gap: 28px;
+}
+.about__pull {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 28px;
+  line-height: 38px;
+  letter-spacing: -0.015em;
+  margin: 24px 0;
+  padding-left: 40px;
+  border-left: 2px solid var(--casa-mint);
+  color: var(--casa-ink);
+}
+.about__signature {
+  margin-top: 56px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.about__signature-line { flex: 1; height: 1px; background: var(--casa-line); }
+.about__signature-text {
+  font: 400 13px/16px 'Nunito Sans', sans-serif;
+  font-style: italic;
+  color: var(--casa-muted);
+}
+
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK: GALLERY (asymmetric photo grid)
+   ═════════════════════════════════════════════════════════════════ */
+.gallery {
+  background: var(--casa-paper);
+  padding: 0;
+}
+.gallery__head {
+  padding: 96px var(--casa-gutter) 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: end;
+  max-width: var(--casa-max);
+  margin: 0 auto;
+}
+.gallery__head h2 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.gallery__head h2 em { font-style: italic; font-weight: 300; }
+.gallery__head p {
+  font: 400 17px/28px 'Nunito Sans', sans-serif;
+  color: var(--casa-muted);
+  text-wrap: pretty;
+  max-width: 50ch;
+  justify-self: end;
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 96px;
+  gap: 16px;
+  padding: 0 var(--casa-gutter) 96px;
+  max-width: var(--casa-max);
+  margin: 0 auto;
+}
+.gallery__item {
+  background: var(--casa-line) center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+.gallery__item::after {
+  content: attr(data-caption);
+  position: absolute;
+  left: 16px; bottom: 14px;
+  font: 700 10px/14px 'Nunito Sans', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FFF;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.gi-1  { grid-column: 1 / span 7;  grid-row: span 5; }
+.gi-2  { grid-column: 8 / span 5;  grid-row: span 3; }
+.gi-3  { grid-column: 8 / span 5;  grid-row: span 2; }
+.gi-4  { grid-column: 1 / span 4;  grid-row: span 4; }
+.gi-5  { grid-column: 5 / span 4;  grid-row: span 4; }
+.gi-6  { grid-column: 9 / span 4;  grid-row: span 4; }
+
+@media (max-width: 900px) {
+  .gallery__head { grid-template-columns: 1fr; gap: 24px; padding: 56px var(--casa-gutter-sm) 32px; }
+  .gallery__head p { justify-self: start; }
+  .gallery__grid { grid-template-columns: 1fr; grid-auto-rows: 280px; gap: 12px; padding: 0 var(--casa-gutter-sm) 56px; }
+  .gi-1, .gi-2, .gi-3, .gi-4, .gi-5, .gi-6 { grid-column: 1 / -1; grid-row: span 1; }
+  .gi-1 { grid-row: span 2; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK: PLANTAS (architectural drawings, dark)
+   ═════════════════════════════════════════════════════════════════ */
+.plantas {
+  background: var(--casa-ink);
+  color: #F0EDE5;
+}
+.plantas .eyebrow { color: rgba(240, 237, 229, 0.66); }
+.plantas h2 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #F0EDE5;
+  margin-top: 24px;
+}
+.plantas h2 em { font-style: italic; font-weight: 300; }
+
+.plantas__head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+.plantas__head p {
+  font: 300 18px/30px 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.78);
+  max-width: 48ch;
+  justify-self: end;
+}
+
+.plantas__tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid rgba(240, 237, 229, 0.12);
+  margin-bottom: 56px;
+}
+.plantas__tab {
+  background: transparent;
+  border: 0;
+  color: rgba(240, 237, 229, 0.5);
+  font: 700 12px/1 'Nunito Sans', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 24px 32px;
+  cursor: pointer;
+  position: relative;
+  transition: color .25s ease;
+}
+.plantas__tab[aria-selected="true"] {
+  color: var(--casa-mint);
+}
+.plantas__tab[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--casa-mint);
+}
+.plantas__tab:hover { color: rgba(240, 237, 229, 0.85); }
+.plantas__tab[aria-selected="true"]:hover { color: var(--casa-mint); }
+
+.plantas__panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.plantas__draw {
+  background: #FAF8F2;
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+}
+.plantas__draw svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plantas__rooms { display: grid; gap: 32px; }
+.plantas__rooms h3 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: #F0EDE5;
+}
+.plantas__specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 24px;
+  border-top: 1px solid rgba(240, 237, 229, 0.16);
+  padding-top: 32px;
+}
+.plantas__spec-num {
+  font: 300 36px/1 'Nunito Sans', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--casa-mint);
+}
+.plantas__spec-label {
+  font: 700 11px/14px 'Nunito Sans', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240, 237, 229, 0.66);
+  margin-top: 8px;
+}
+.plantas__roomlist {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  font: 400 16px/24px 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.85);
+}
+.plantas__roomlist li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(240, 237, 229, 0.16);
+}
+.plantas__roomlist li span:last-child { color: rgba(240, 237, 229, 0.6); }
+
+@media (max-width: 900px) {
+  .plantas__head { grid-template-columns: 1fr; gap: 24px; }
+  .plantas__head p { justify-self: start; }
+  .plantas__tabs { overflow-x: auto; scrollbar-width: none; }
+  .plantas__tabs::-webkit-scrollbar { display: none; }
+  .plantas__tab { white-space: nowrap; padding: 20px 20px; }
+  .plantas__panel { grid-template-columns: 1fr; gap: 48px; }
+}

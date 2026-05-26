@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reserva do Vale · Jequié · Terraviva Urbanismo</title>
+<meta name="description" content="Lotes infraestruturados de 250 a 480 m² em Jequié, BA. Conheça o empreendimento Reserva do Vale.">
+<link rel="stylesheet" href="../.design-system/colors_and_type.css">
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
+<link rel="stylesheet" href="../shared/styles-1.css">
+<link rel="stylesheet" href="../shared/styles-2.css">
+<link rel="stylesheet" href="../shared/styles-3.css">
+<link rel="stylesheet" href="../shared/styles-4.css">
+<link rel="stylesheet" href="styles-lote.css">
+<style>
+/* ── Implantação (static map) ── */
+.implantacao { background: var(--casa-ink); color: #F0EDE5; }
+.implantacao .eyebrow { color: rgba(240,237,229,.66); }
+.implantacao__head {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; margin-bottom: 80px;
+}
+.implantacao__head h2 {
+  font: 800 clamp(48px,6vw,100px)/0.95 'Nunito Sans',sans-serif;
+  letter-spacing: -0.04em; color: #F0EDE5;
+}
+.implantacao__head h2 em { font-style: italic; font-weight: 300; }
+.implantacao__head p {
+  font: 300 18px/30px 'Nunito Sans',sans-serif; color: rgba(240,237,229,.78);
+  max-width: 48ch; justify-self: end;
+}
+.implantacao__map {
+  background: rgba(240,237,229,.04); border: 1px solid rgba(240,237,229,.1);
+  aspect-ratio: 16/9; position: relative; overflow: hidden; margin-bottom: 64px;
+}
+.implantacao__map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.implantacao__map-caption {
+  font: 400 12px/1 'Nunito Sans',sans-serif; color: rgba(240,237,229,.4);
+  letter-spacing: .08em; text-transform: uppercase; text-align: center; margin-top: 16px;
+}
+.implantacao__stats {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+  border-top: 1px solid rgba(240,237,229,.16);
+}
+.implantacao__stat {
+  padding: 40px 32px; border-right: 1px solid rgba(240,237,229,.1);
+}
+.implantacao__stat:last-child { border-right: 0; }
+.implantacao__stat-num {
+  font: 300 42px/1 'Nunito Sans',sans-serif; letter-spacing: -0.02em; color: var(--casa-mint);
+}
+.implantacao__stat-num span { font-size: .4em; color: rgba(240,237,229,.5); }
+.implantacao__stat-label {
+  font: 700 11px/14px 'Nunito Sans',sans-serif; letter-spacing: .16em;
+  text-transform: uppercase; color: rgba(240,237,229,.66); margin-top: 8px;
+}
+
+/* ── Planta baixa ── */
+.planta { background: var(--casa-paper); }
+.planta__head {
+  display: grid; grid-template-columns: auto 1fr; gap: 96px; align-items: end; padding-bottom: 80px;
+}
+.planta__head h2 {
+  font: 800 clamp(48px,6vw,100px)/0.95 'Nunito Sans',sans-serif;
+  letter-spacing: -0.04em;
+}
+.planta__head h2 em { font-style: italic; font-weight: 300; }
+.planta__head p {
+  font: 400 17px/28px 'Nunito Sans',sans-serif; color: var(--casa-muted);
+  max-width: 42ch; text-wrap: pretty;
+}
+.planta__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.planta__drawing {
+  background: #F0EDE5; border: 1px solid var(--casa-line);
+  aspect-ratio: 4/3; position: relative; overflow: hidden;
+}
+.planta__drawing svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.planta__info { display: flex; flex-direction: column; gap: 32px; }
+.planta__info h3 {
+  font: 800 32px/0.95 'Nunito Sans',sans-serif; letter-spacing: -0.02em;
+}
+.planta__specs {
+  display: grid; gap: 0; border-top: 1px solid var(--casa-line);
+}
+.planta__spec {
+  display: grid; grid-template-columns: 1fr auto; gap: 24px;
+  padding: 18px 0; border-bottom: 1px solid var(--casa-line); align-items: baseline;
+}
+.planta__spec-label {
+  font: 600 15px/1.4 'Nunito Sans',sans-serif; color: var(--casa-ink);
+}
+.planta__spec-label em {
+  display: block; font-style: normal; font-weight: 400; font-size: 13px;
+  color: var(--casa-muted); margin-top: 2px;
+}
+.planta__spec-value {
+  font: 700 17px/1 'Nunito Sans',sans-serif; color: var(--casa-ink);
+  letter-spacing: -0.01em;
+}
+
+/* ── Diferenciais ── */
+.diferenciais { background: #F0EDE5; }
+.diferenciais__head { text-align: center; max-width: 720px; margin: 0 auto 80px; }
+.diferenciais__head h2 {
+  font: 800 clamp(48px,6vw,96px)/0.95 'Nunito Sans',sans-serif;
+  letter-spacing: -0.04em; margin-bottom: 24px;
+}
+.diferenciais__head h2 em { font-style: italic; font-weight: 300; }
+.diferenciais__head p {
+  font: 300 18px/30px 'Nunito Sans',sans-serif; color: var(--casa-muted);
+}
+.diferenciais__grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 0;
+  border-top: 1px solid var(--casa-line);
+}
+.diferenciais__item {
+  padding: 48px 32px; border-bottom: 1px solid var(--casa-line);
+  border-right: 1px solid var(--casa-line);
+}
+.diferenciais__item:nth-child(3n) { border-right: 0; }
+.diferenciais__item-num {
+  font: 300 28px/1 'Nunito Sans',sans-serif; color: var(--casa-faint);
+  margin-bottom: 20px; letter-spacing: -0.02em;
+}
+.diferenciais__item-title {
+  font: 700 18px/1.3 'Nunito Sans',sans-serif; color: var(--casa-ink);
+  margin-bottom: 12px;
+}
+.diferenciais__item-desc {
+  font: 400 14px/22px 'Nunito Sans',sans-serif; color: var(--casa-muted);
+}
+
+/* ── Mapbox controls ── */
+.location__map-controls {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  display: flex; background: rgba(255,255,255,.95); border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); overflow: hidden;
+}
+.map-view-btn {
+  background: transparent; border: 0; padding: 8px 16px; cursor: pointer;
+  font: 700 12px/1 'Nunito Sans',sans-serif; color: var(--casa-muted);
+  transition: all .2s;
+}
+.map-view-btn.active { background: var(--casa-ink); color: #fff; }
+.map-view-btn:hover:not(.active) { background: rgba(0,0,0,.06); }
+.location__map-badge {
+  position: absolute; bottom: 16px; left: 16px; z-index: 2;
+  background: rgba(255,255,255,.95); padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); border-radius: 4px;
+}
+.pin-dot-inline {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--casa-mint); flex-shrink: 0;
+}
+.location__map-badge strong {
+  font: 700 14px/1.2 'Nunito Sans',sans-serif; color: var(--casa-ink); display: block;
+}
+.location__map-badge span {
+  font: 400 12px/1.3 'Nunito Sans',sans-serif; color: var(--casa-muted);
+}
+.location__map-links {
+  display: flex; gap: 24px; margin-top: 12px;
+}
+.location__map-links a {
+  font: 600 13px/1 'Nunito Sans',sans-serif; color: var(--hm-green-500);
+  text-decoration: none; display: flex; align-items: center; gap: 6px;
+}
+.location__map-links a:hover { text-decoration: underline; }
+.location__map-links a svg { width: 14px; height: 14px; }
+
+/* ── CTA presentational ── */
+.cta-lote__inner h2 { max-width: 1000px; }
+
+@media (max-width: 900px) {
+  .implantacao__head { grid-template-columns: 1fr; gap: 24px; }
+  .implantacao__head p { justify-self: start; }
+  .implantacao__stats { grid-template-columns: 1fr 1fr; }
+  .implantacao__stat { border-bottom: 1px solid rgba(240,237,229,.1); }
+  .planta__head { grid-template-columns: 1fr; gap: 32px; }
+  .planta__grid { grid-template-columns: 1fr; gap: 48px; }
+  .diferenciais__grid { grid-template-columns: 1fr; }
+  .diferenciais__item { border-right: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     NAV
+     ═════════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav__brand" aria-label="Terraviva Urbanismo">
+    <img src="logo-mono-white.svg" alt="Housemap" class="nav__brand-logo nav__brand-logo--light">
+    <img src="logo-mono-black.svg" alt="" aria-hidden="true" class="nav__brand-logo nav__brand-logo--dark">
+  </a>
+  <ul class="nav__links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#implantacao">Implantação</a></li>
+    <li><a href="#planta">Planta</a></li>
+    <li><a href="#infra">Infraestrutura</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+  </ul>
+  <div class="nav__actions">
+    <a href="https://market-uat.housemap.com.br/e/reserva-do-vale?ref=nav" class="nav__cta" target="_blank" rel="noopener">Conhecer lotes</a>
+    <button class="nav__hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-sentinel" aria-hidden="true"></div>
+
+<!-- mobile drawer -->
+<div class="nav__drawer" id="navDrawer">
+  <ul class="nav__drawer-links">
+    <li><a href="#sobre" class="nav__drawer-link">Sobre</a></li>
+    <li><a href="#implantacao" class="nav__drawer-link">Implantação</a></li>
+    <li><a href="#planta" class="nav__drawer-link">Planta</a></li>
+    <li><a href="#infra" class="nav__drawer-link">Infraestrutura</a></li>
+    <li><a href="#localizacao" class="nav__drawer-link">Localização</a></li>
+    <li><a href="https://market-uat.housemap.com.br/e/reserva-do-vale?ref=nav-mobile" class="nav__drawer-link nav__drawer-cta" target="_blank" rel="noopener">Conhecer lotes</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     HERO
+     ═════════════════════════════════════════════════════════════════ -->
+<header class="hero" data-screen-label="01 Hero">
+  <div class="hero__media" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=80');filter:brightness(0.65)"></div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <div class="hero__top">
+      <div class="eyebrow"><span class="dot"></span>Loteamento · Jequié, BA</div>
+      <div class="hero__location">
+        <strong>Jequié</strong>
+        <span>Bahia, Brasil — 13°51′ S</span>
+      </div>
+    </div>
+
+    <h1 class="hero__title">
+      Reserva
+      <em>do Vale.</em>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__byline">
+        Lotes infraestruturados de 250 a 480 m² em um dos bairros
+        mais valorizados de Jequié — por <strong>Terraviva Urbanismo</strong>.
+      </p>
+      <div class="hero__scroll">
+        Role para descobrir
+        <div class="hero__scroll-line"></div>
+      </div>
+      <div class="hero__price">
+        <div class="hero__price-label">Área total do empreendimento</div>
+        <div class="hero__price-value"><strong>86</strong> mil m²</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     METRICS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="metrics" data-screen-label="02 Metrics">
+  <div class="container">
+    <div class="metrics__inner">
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">142</span>
+          <span class="metric-unit">un</span>
+        </div>
+        <div class="metric-label">Lotes</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">08</span>
+          <span class="metric-unit">qd</span>
+        </div>
+        <div class="metric-label">Quadras</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">250</span>
+          <span class="metric-unit">m²</span>
+        </div>
+        <div class="metric-label">Metragem mínima</div>
+      </div>
+      <div class="metric">
+        <div class="metric__num-row">
+          <span class="metric-num">480</span>
+          <span class="metric-unit">m²</span>
+        </div>
+        <div class="metric-label">Metragem máxima</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ABOUT
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="about section" id="sobre" data-screen-label="03 About">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__lead">
+        <div class="eyebrow"><span class="dot"></span>Sobre o loteamento</div>
+        <h2>Seu terreno em um dos bairros que mais <em>cresce</em> em Jequié.</h2>
+        <p class="lede">
+          O Reserva do Vale ocupa uma área de 86 mil m² no bairro Jequiezinho,
+          com infraestrutura completa e lotes prontos para construir.
+        </p>
+      </div>
+      <div class="about__body">
+        <p class="editorial">
+          O projeto foi desenhado para preservar a <strong>topografia natural</strong>
+          do terreno, mantendo o desnível suave como elemento paisagístico.
+          Ruas largas com calçadas de 2,5 metros, arborização nativa planejada
+          e ciclovia interna conectam as oito quadras ao parque linear de
+          12 mil m² que atravessa o empreendimento de norte a sul.
+        </p>
+
+        <p class="about__pull">
+          "Um loteamento não vende terra — vende o endereço onde alguém
+          vai construir a vida."
+        </p>
+
+        <p class="editorial">
+          A infraestrutura foi 100% executada antes do lançamento comercial:
+          rede de <strong>água, esgoto tratado, drenagem pluvial, energia
+          subterrânea e fibra óptica</strong> chegam a cada lote. O padrão
+          construtivo segue as diretrizes do Plano Diretor de Jequié,
+          com gabarito máximo de dois pavimentos e taxa de ocupação de 50%.
+        </p>
+
+        <div class="about__signature">
+          <div class="about__signature-line"></div>
+          <div class="about__signature-text">
+            Terraviva Urbanismo — Jequié, BA
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     GALLERY — fotos aéreas
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="gallery" data-screen-label="04 Gallery">
+  <div class="gallery__head">
+    <h2>Vista <em>aérea.</em></h2>
+    <p>
+      Imagens de drone capturadas em março de 2026, com a infraestrutura
+      já concluída e as primeiras construções em andamento.
+    </p>
+  </div>
+
+  <div class="gallery__grid">
+    <div class="gallery__item gi-1" data-caption="Vista geral" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=80')"></div>
+    <div class="gallery__item gi-2" data-caption="Rua principal" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="gallery__item gi-3" data-caption="Parque linear" style="background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="gallery__item gi-4" data-caption="Quadra A" style="background-image:url('https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="gallery__item gi-5" data-caption="Infraestrutura" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="gallery__item gi-6" data-caption="Entrada" style="background-image:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80')"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     IMPLANTAÇÃO — mapa estático do loteamento
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="implantacao section" id="implantacao" data-screen-label="05 Implantação">
+  <div class="container">
+    <div class="implantacao__head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Implantação</div>
+        <h2>Mapa do <em>loteamento.</em></h2>
+      </div>
+      <p>
+        Oito quadras distribuídas em 86 mil m², conectadas por ruas de 12 metros
+        e um parque linear central de 12 mil m².
+      </p>
+    </div>
+
+    <div class="implantacao__map">
+      <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet">
+        <rect width="960" height="540" fill="#1a1c1b"/>
+        <!-- street grid -->
+        <g stroke="rgba(240,237,229,0.06)" stroke-width="1">
+          <line x1="0" y1="60" x2="960" y2="60"/>
+          <line x1="0" y1="480" x2="960" y2="480"/>
+          <line x1="60" y1="0" x2="60" y2="540"/>
+          <line x1="900" y1="0" x2="900" y2="540"/>
+        </g>
+        <!-- main avenues -->
+        <g stroke="rgba(240,237,229,0.12)" stroke-width="2.5">
+          <line x1="480" y1="0" x2="480" y2="540"/>
+          <line x1="0" y1="270" x2="960" y2="270"/>
+        </g>
+        <!-- quadra blocks -->
+        <g fill="rgba(13,255,153,0.06)" stroke="rgba(13,255,153,0.2)" stroke-width="1">
+          <rect x="100" y="90" width="160" height="150" rx="2"/>
+          <rect x="300" y="90" width="150" height="150" rx="2"/>
+          <rect x="510" y="90" width="160" height="150" rx="2"/>
+          <rect x="710" y="90" width="150" height="150" rx="2"/>
+          <rect x="100" y="300" width="160" height="150" rx="2"/>
+          <rect x="300" y="300" width="150" height="150" rx="2"/>
+          <rect x="510" y="300" width="160" height="150" rx="2"/>
+          <rect x="710" y="300" width="150" height="150" rx="2"/>
+        </g>
+        <!-- quadra labels -->
+        <g font-family="Nunito Sans" font-size="14" font-weight="700" fill="rgba(240,237,229,0.5)" text-anchor="middle">
+          <text x="180" y="172">QD. A</text>
+          <text x="375" y="172">QD. B</text>
+          <text x="590" y="172">QD. C</text>
+          <text x="785" y="172">QD. D</text>
+          <text x="180" y="382">QD. E</text>
+          <text x="375" y="382">QD. F</text>
+          <text x="590" y="382">QD. G</text>
+          <text x="785" y="382">QD. H</text>
+        </g>
+        <!-- lot counts -->
+        <g font-family="Nunito Sans" font-size="10" fill="rgba(240,237,229,0.3)" text-anchor="middle">
+          <text x="180" y="190">18 lotes</text>
+          <text x="375" y="190">22 lotes</text>
+          <text x="590" y="190">16 lotes</text>
+          <text x="785" y="190">20 lotes</text>
+          <text x="180" y="400">18 lotes</text>
+          <text x="375" y="400">16 lotes</text>
+          <text x="590" y="400">14 lotes</text>
+          <text x="785" y="400">18 lotes</text>
+        </g>
+        <!-- parque linear -->
+        <rect x="440" y="250" width="80" height="40" fill="rgba(13,255,153,0.08)" rx="4"/>
+        <text x="480" y="274" font-family="Nunito Sans" font-size="8" font-weight="700" fill="rgba(13,255,153,0.4)" text-anchor="middle" letter-spacing="2">PARQUE LINEAR</text>
+        <!-- north -->
+        <g transform="translate(920,40)" font-family="Nunito Sans" font-size="10" fill="rgba(240,237,229,0.5)" font-weight="700">
+          <circle r="12" fill="none" stroke="rgba(240,237,229,0.3)"/>
+          <text y="4" text-anchor="middle">N</text>
+        </g>
+        <!-- street labels -->
+        <g font-family="Nunito Sans" font-size="9" fill="rgba(240,237,229,0.2)" letter-spacing="3" text-anchor="middle">
+          <text x="480" y="50">AV. DAS ARAUCÁRIAS</text>
+          <text x="480" y="520">RUA DOS IPÊS</text>
+          <text transform="rotate(-90)" x="-270" y="48">RUA DAS PALMEIRAS</text>
+          <text transform="rotate(-90)" x="-270" y="950">RUA DAS CEREJEIRAS</text>
+        </g>
+      </svg>
+    </div>
+    <div class="implantacao__map-caption">Planta de implantação esquemática — sujeita a alterações</div>
+
+    <div class="implantacao__stats">
+      <div class="implantacao__stat">
+        <div class="implantacao__stat-num">08</div>
+        <div class="implantacao__stat-label">Quadras</div>
+      </div>
+      <div class="implantacao__stat">
+        <div class="implantacao__stat-num">142</div>
+        <div class="implantacao__stat-label">Lotes</div>
+      </div>
+      <div class="implantacao__stat">
+        <div class="implantacao__stat-num">250–480 <span>m²</span></div>
+        <div class="implantacao__stat-label">Metragem</div>
+      </div>
+      <div class="implantacao__stat">
+        <div class="implantacao__stat-num">12 <span>mil m²</span></div>
+        <div class="implantacao__stat-label">Parque linear</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PLANTA BAIXA — lote tipo
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="planta section" id="planta" data-screen-label="06 Planta">
+  <div class="container">
+    <div class="planta__head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Planta baixa</div>
+        <h2>Lote <em>tipo.</em></h2>
+      </div>
+      <p>
+        Dimensões e recuos padrão aplicáveis à maioria dos lotes.
+        Cada lote tem especificações próprias detalhadas na matrícula.
+      </p>
+    </div>
+
+    <div class="planta__grid">
+      <div class="planta__drawing">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <rect width="480" height="360" fill="#F0EDE5"/>
+          <!-- lote outline -->
+          <rect x="60" y="40" width="360" height="280" fill="none" stroke="#3D403F" stroke-width="1.5"/>
+          <!-- construction area -->
+          <rect x="120" y="80" width="240" height="180" fill="rgba(13,255,153,0.08)" stroke="#0DFF99" stroke-width="1" stroke-dasharray="6 4"/>
+          <!-- recuos annotations -->
+          <g font-family="Nunito Sans" font-size="10" fill="#838A88" text-anchor="middle">
+            <!-- frontal -->
+            <line x1="240" y1="40" x2="240" y2="80" stroke="#BEC4C2" stroke-width="0.5" stroke-dasharray="3 3"/>
+            <text x="260" y="64">5 m</text>
+            <!-- lateral esq -->
+            <line x1="60" y1="170" x2="120" y2="170" stroke="#BEC4C2" stroke-width="0.5" stroke-dasharray="3 3"/>
+            <text x="90" y="164">1,5 m</text>
+            <!-- lateral dir -->
+            <line x1="360" y1="170" x2="420" y2="170" stroke="#BEC4C2" stroke-width="0.5" stroke-dasharray="3 3"/>
+            <text x="390" y="164">1,5 m</text>
+            <!-- fundos -->
+            <line x1="240" y1="260" x2="240" y2="320" stroke="#BEC4C2" stroke-width="0.5" stroke-dasharray="3 3"/>
+            <text x="260" y="296">3 m</text>
+          </g>
+          <!-- dimension lines -->
+          <g stroke="#3D403F" stroke-width="0.5">
+            <!-- width top -->
+            <line x1="60" y1="30" x2="420" y2="30"/>
+            <line x1="60" y1="26" x2="60" y2="34"/>
+            <line x1="420" y1="26" x2="420" y2="34"/>
+            <!-- height right -->
+            <line x1="440" y1="40" x2="440" y2="320"/>
+            <line x1="436" y1="40" x2="444" y2="40"/>
+            <line x1="436" y1="320" x2="444" y2="320"/>
+          </g>
+          <g font-family="Nunito Sans" font-size="11" fill="#3D403F" font-weight="700" text-anchor="middle">
+            <text x="240" y="26">18,00 m</text>
+            <text transform="rotate(90)" x="180" y="-446">15,60 m</text>
+          </g>
+          <!-- labels -->
+          <text x="240" y="176" font-family="Nunito Sans" font-size="12" fill="#0DFF99" font-weight="700" text-anchor="middle" letter-spacing="2">ÁREA EDIFICÁVEL</text>
+          <text x="240" y="195" font-family="Nunito Sans" font-size="10" fill="#838A88" text-anchor="middle">Taxa de ocupação: 50%</text>
+          <!-- north -->
+          <g transform="translate(440,320)" font-family="Nunito Sans" font-size="9" fill="#838A88" font-weight="700">
+            <text y="-4" text-anchor="middle">RUA</text>
+          </g>
+          <g transform="translate(38,28)" font-family="Nunito Sans" font-size="8" fill="#838A88" font-weight="700">
+            <circle r="10" fill="none" stroke="#BEC4C2"/>
+            <text y="3" text-anchor="middle">N</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="planta__info">
+        <h3>Especificações do lote tipo</h3>
+        <div class="planta__specs">
+          <div class="planta__spec">
+            <div class="planta__spec-label">Área do lote<em>Metragem total do terreno</em></div>
+            <div class="planta__spec-value">280,80 m²</div>
+          </div>
+          <div class="planta__spec">
+            <div class="planta__spec-label">Testada<em>Frente do lote junto à via</em></div>
+            <div class="planta__spec-value">18,00 m</div>
+          </div>
+          <div class="planta__spec">
+            <div class="planta__spec-label">Profundidade<em>Da frente até os fundos</em></div>
+            <div class="planta__spec-value">15,60 m</div>
+          </div>
+          <div class="planta__spec">
+            <div class="planta__spec-label">Recuo frontal</div>
+            <div class="planta__spec-value">5,00 m</div>
+          </div>
+          <div class="planta__spec">
+            <div class="planta__spec-label">Recuo lateral</div>
+            <div class="planta__spec-value">1,50 m</div>
+          </div>
+          <div class="planta__spec">
+            <div class="planta__spec-label">Recuo de fundos</div>
+            <div class="planta__spec-value">3,00 m</div>
+          </div>
+          <div class="planta__spec">
+            <div class="planta__spec-label">Gabarito máximo<em>Pavimentos permitidos</em></div>
+            <div class="planta__spec-value">2 pav.</div>
+          </div>
+          <div class="planta__spec">
+            <div class="planta__spec-label">Taxa de ocupação</div>
+            <div class="planta__spec-value">50%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     INFRAESTRUTURA
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="infra section" id="infra" data-screen-label="07 Infraestrutura">
+  <div class="container">
+    <div class="infra__head">
+      <h2>Infraestrutura <em>completa.</em></h2>
+      <p>
+        Toda a infraestrutura foi executada antes do lançamento.
+        Seu lote está pronto para construir.
+      </p>
+    </div>
+
+    <div class="infra__grid">
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <div>
+          <div class="infra__title">Rede de água</div>
+          <div class="infra__desc">Abastecimento público com hidrômetro individual por lote.</div>
+        </div>
+      </div>
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12c4 0 4-4 8-4s4 4 8 4M3 18c4 0 4-4 8-4s4 4 8 4"/></svg></div>
+        <div>
+          <div class="infra__title">Esgoto tratado</div>
+          <div class="infra__desc">Rede coletora ligada à ETE com tratamento terciário.</div>
+        </div>
+      </div>
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div>
+          <div class="infra__title">Energia subterrânea</div>
+          <div class="infra__desc">Rede elétrica enterrada — sem postes dentro do loteamento.</div>
+        </div>
+      </div>
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 0 1 18 0M6 12a6 6 0 0 1 12 0M9 12a3 3 0 0 1 6 0"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div>
+        <div>
+          <div class="infra__title">Fibra óptica</div>
+          <div class="infra__desc">Infraestrutura para internet de alta velocidade em cada lote.</div>
+        </div>
+      </div>
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 12h12"/></svg></div>
+        <div>
+          <div class="infra__title">Pavimentação asfáltica</div>
+          <div class="infra__desc">Ruas de 12 m com asfalto, meio-fio e drenagem pluvial.</div>
+        </div>
+      </div>
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+        <div>
+          <div class="infra__title">Iluminação LED</div>
+          <div class="infra__desc">Postes com luminária LED em todas as ruas e áreas comuns.</div>
+        </div>
+      </div>
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+        <div>
+          <div class="infra__title">Portaria e segurança</div>
+          <div class="infra__desc">Guarita 24h com controle de acesso e câmeras perimetrais.</div>
+        </div>
+      </div>
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+        <div>
+          <div class="infra__title">Parque linear</div>
+          <div class="infra__desc">12 mil m² com ciclovia, trilha e playground. Manutenção coletiva.</div>
+        </div>
+      </div>
+      <div class="infra__item">
+        <div class="infra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 8c0-3 3-5 7-5s7 2 7 5-3 5-7 5-7-2-7-5z"/></svg></div>
+        <div>
+          <div class="infra__title">Arborização nativa</div>
+          <div class="infra__desc">Mais de 300 mudas de espécies nativas plantadas nas calçadas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DIFERENCIAIS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="diferenciais section" data-screen-label="08 Diferenciais">
+  <div class="container">
+    <div class="diferenciais__head">
+      <h2>Por que <em>Reserva do Vale.</em></h2>
+      <p>Os diferenciais que tornam este loteamento único na região de Jequié.</p>
+    </div>
+    <div class="diferenciais__grid">
+      <div class="diferenciais__item">
+        <div class="diferenciais__item-num">01</div>
+        <div class="diferenciais__item-title">Infraestrutura antes da venda</div>
+        <div class="diferenciais__item-desc">Toda a infraestrutura foi executada antes do lançamento comercial. Sem espera, sem obra no entorno.</div>
+      </div>
+      <div class="diferenciais__item">
+        <div class="diferenciais__item-num">02</div>
+        <div class="diferenciais__item-title">Energia subterrânea</div>
+        <div class="diferenciais__item-desc">Sem postes, sem fios. Paisagem limpa e mais segurança para as ruas do loteamento.</div>
+      </div>
+      <div class="diferenciais__item">
+        <div class="diferenciais__item-num">03</div>
+        <div class="diferenciais__item-title">Parque linear de 12 mil m²</div>
+        <div class="diferenciais__item-desc">Ciclovia, trilha de caminhada, playground e área verde nativa de norte a sul do empreendimento.</div>
+      </div>
+      <div class="diferenciais__item">
+        <div class="diferenciais__item-num">04</div>
+        <div class="diferenciais__item-title">Topografia preservada</div>
+        <div class="diferenciais__item-desc">O projeto acompanha o relevo natural, sem terraplanagem agressiva. Lotes com caimento suave e boa drenagem.</div>
+      </div>
+      <div class="diferenciais__item">
+        <div class="diferenciais__item-num">05</div>
+        <div class="diferenciais__item-title">Localização estratégica</div>
+        <div class="diferenciais__item-desc">A 10 minutos do centro de Jequié, com acesso direto à BR-116 e proximidade à BA-263.</div>
+      </div>
+      <div class="diferenciais__item">
+        <div class="diferenciais__item-num">06</div>
+        <div class="diferenciais__item-title">Regras construtivas claras</div>
+        <div class="diferenciais__item-desc">Gabarito de dois pavimentos e taxa de ocupação de 50% garantem qualidade urbana a longo prazo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CRONOGRAMA
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="section" data-screen-label="09 Cronograma">
+  <div class="container">
+    <div class="eyebrow"><span class="dot"></span>Andamento das obras</div>
+    <h2 style="font:800 clamp(48px,6vw,96px)/0.95 'Nunito Sans',sans-serif;letter-spacing:-0.04em;margin:24px 0 56px">Cronograma de <em style="font-style:italic;font-weight:300">entrega.</em></h2>
+
+    <div class="cronograma__grid">
+      <div class="cronograma__phase done">
+        <div class="cronograma__phase-bar"><div class="cronograma__phase-bar-fill" style="width:100%"></div></div>
+        <div class="cronograma__phase-name">Terraplanagem</div>
+        <div class="cronograma__phase-date">jan — mar 2025</div>
+        <div class="cronograma__phase-pct">100%</div>
+      </div>
+      <div class="cronograma__phase done">
+        <div class="cronograma__phase-bar"><div class="cronograma__phase-bar-fill" style="width:100%"></div></div>
+        <div class="cronograma__phase-name">Rede subterrânea</div>
+        <div class="cronograma__phase-date">abr — ago 2025</div>
+        <div class="cronograma__phase-pct">100%</div>
+      </div>
+      <div class="cronograma__phase">
+        <div class="cronograma__phase-bar"><div class="cronograma__phase-bar-fill" style="width:72%"></div></div>
+        <div class="cronograma__phase-name">Pavimentação</div>
+        <div class="cronograma__phase-date">set 2025 — fev 2026</div>
+        <div class="cronograma__phase-pct">72%</div>
+      </div>
+      <div class="cronograma__phase">
+        <div class="cronograma__phase-bar"><div class="cronograma__phase-bar-fill" style="width:30%"></div></div>
+        <div class="cronograma__phase-name">Paisagismo</div>
+        <div class="cronograma__phase-date">jan — mai 2026</div>
+        <div class="cronograma__phase-pct">30%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     NUMBERS
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="numbers section--tight" data-screen-label="10 Numbers">
+  <div class="container">
+    <div class="numbers__inner">
+      <div class="number">
+        <div class="number__num">86<em>mil m²</em></div>
+        <div class="number__label">Área total</div>
+      </div>
+      <div class="number">
+        <div class="number__num">142</div>
+        <div class="number__label">Lotes</div>
+      </div>
+      <div class="number">
+        <div class="number__num">12<em>mil m²</em></div>
+        <div class="number__label">Parque linear</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LOCATION
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="location section" id="localizacao" data-screen-label="11 Location">
+  <div class="container">
+    <div class="location__grid">
+      <div class="location__lead">
+        <div class="eyebrow"><span class="dot"></span>Localização</div>
+        <h2>Jequiezinho, <em>Jequié.</em></h2>
+        <p>
+          A 10 minutos do centro pela BR-116. Região em expansão
+          com comércio, escolas e acesso rápido à BA-263.
+        </p>
+        <div class="location__address">
+          <strong>Rod. BR-116, km 4,2</strong>
+          Jequiezinho — Jequié, BA<br>
+          CEP 45200-000
+        </div>
+        <ul class="location__nearby">
+          <li><span class="num">01</span><span class="name">Shopping Jequié<em>Compras, cinema, alimentação</em></span><span class="dist">3.0 km</span></li>
+          <li><span class="num">02</span><span class="name">Colégio Modelo<em>Ensino fundamental e médio</em></span><span class="dist">2.5 km</span></li>
+          <li><span class="num">03</span><span class="name">Hospital Geral Prado Valadares<em>Emergência 24h</em></span><span class="dist">4.8 km</span></li>
+          <li><span class="num">04</span><span class="name">Acesso BR-116<em>Rodovia federal</em></span><span class="dist">1.2 km</span></li>
+          <li><span class="num">05</span><span class="name">Rio de Contas<em>Lazer, paisagem, banho</em></span><span class="dist">3.5 km</span></li>
+        </ul>
+      </div>
+
+      <div class="location__map" id="mapContainer" style="min-height:500px;border-radius:0;overflow:hidden;position:relative">
+        <!-- Mapbox GL map injected by JS -->
+        <div class="location__map-controls">
+          <button class="map-view-btn active" data-view="3d">3D</button>
+          <button class="map-view-btn" data-view="2d">2D</button>
+          <button class="map-view-btn" data-view="satellite">Satélite</button>
+        </div>
+        <div class="location__map-badge">
+          <span class="pin-dot-inline"></span>
+          <div>
+            <strong>Reserva do Vale</strong>
+            <span>Rod. BR-116, km 4,2 — Jequié/BA</span>
+          </div>
+        </div>
+      </div>
+      <div class="location__map-links">
+        <a href="https://www.google.com/maps?q=-13.8569,-40.0853" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          Abrir no Google Maps
+        </a>
+        <a href="https://www.google.com/maps?q=-13.8569,-40.0853" target="_blank" rel="noopener" style="color:var(--casa-muted)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Ver mapa ampliado
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CTA — Agendar visita
+     ═════════════════════════════════════════════════════════════════ -->
+<section class="cta-lote" id="contato" data-screen-label="12 CTA">
+  <div class="cta-lote__bg" aria-hidden="true"></div>
+  <div class="cta-lote__inner">
+    <div class="eyebrow"><span class="dot" style="background:var(--casa-mint)"></span>Próximo passo</div>
+    <h2>Conheça os lotes do <em>Reserva do Vale.</em></h2>
+    <p>
+      Acesse a plataforma Housemap para explorar cada quadra em detalhe,
+      ver metragens, valores e iniciar sua proposta de compra.
+    </p>
+    <a href="https://market-uat.housemap.com.br/e/reserva-do-vale?ref=cta" class="cta-lote__btn" target="_blank" rel="noopener">
+      <span>Conhecer lotes</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+    <div class="cta-lote__sub">ou ligue <a href="tel:+557332001234">+55 73 3200 1234</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     FOOTER
+     ═════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">
+          <img src="logo-mono-white.svg" alt="Housemap" style="height:48px;width:auto;display:block"/>
+        </div>
+        <p class="footer__tag">
+          Lotes curados, descritos como deveriam ser:
+          com cuidado, em português claro, sem jargão.
+        </p>
+      </div>
+      <div class="footer__col">
+        <h4>O loteamento</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#implantacao">Implantação</a></li>
+          <li><a href="#planta">Planta</a></li>
+          <li><a href="#infra">Infraestrutura</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Terraviva</h4>
+        <ul>
+          <li><a href="#">Empreendimentos</a></li>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+          <li><a href="#">Imprensa</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:contato@terraviva.com.br">contato@terraviva.com.br</a></li>
+          <li><a href="tel:+557332001234">+55 73 3200 1234</a></li>
+          <li><a href="#">@terravivaurb</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div>© 2026 Terraviva Urbanismo Ltda. — CNPJ 44.123.456/0001-78 · Powered by Housemap</div>
+      <div><a href="#">Privacidade</a> · <a href="#">Termos</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile bar -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar__info">
+    <div class="sticky-bar__name">Reserva do Vale</div>
+    <div class="sticky-bar__price">Loteamento · Jequié, BA</div>
+  </div>
+  <a href="https://market-uat.housemap.com.br/e/reserva-do-vale?ref=sticky" class="sticky-bar__btn" target="_blank" rel="noopener">Conhecer lotes</a>
+</div>
+
+<script>
+(() => {
+  // Nav scroll
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.nav');
+    const sentinel = document.querySelector('.nav-sentinel');
+    const stickyBar = document.getElementById('stickyBar');
+    if (nav && sentinel) {
+      const io = new IntersectionObserver(([entry]) => {
+        const scrolled = !entry.isIntersecting;
+        nav.classList.toggle('is-scrolled', scrolled);
+        if (stickyBar) stickyBar.classList.toggle('visible', scrolled);
+      }, { rootMargin: '-80px 0px 0px 0px', threshold: 0 });
+      io.observe(sentinel);
+    }
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('navHamburger');
+  const drawer = document.getElementById('navDrawer');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('is-open');
+    drawer.classList.toggle('is-open', open);
+    hamburger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('is-open');
+      drawer.classList.remove('is-open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+  // Mapbox GL map
+  const MAPBOX_TOKEN = 'pk.eyJ1IjoiaG91c2VtYXAtZGVtbyIsImEiOiJjbHh5OTl5OHIwMDFqMnFzOGt6NjV6Y3FnIn0.placeholder';
+  const LNG = -40.0853, LAT = -13.8569;
+
+  function initMap() {
+    const container = document.getElementById('mapContainer');
+    if (!container || typeof mapboxgl === 'undefined') return;
+
+    // Use free style (no token required for demo)
+    mapboxgl.accessToken = MAPBOX_TOKEN;
+
+    const map = new mapboxgl.Map({
+      container: 'mapContainer',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      center: [LNG, LAT],
+      zoom: 15,
+      pitch: 55,
+      bearing: -20,
+      antialias: true,
+      attributionControl: false
+    });
+
+    map.addControl(new mapboxgl.NavigationControl({ showCompass: true }), 'top-right');
+
+    // Marker
+    const markerEl = document.createElement('div');
+    markerEl.style.cssText = 'width:20px;height:20px;border-radius:50%;background:#0DFF99;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);';
+    new mapboxgl.Marker({ element: markerEl }).setLngLat([LNG, LAT]).addTo(map);
+
+    // POIs
+    const pois = [
+      { name: 'Shopping Jequié', lng: -40.080, lat: -13.870 },
+      { name: 'Colégio Modelo', lng: -40.078, lat: -13.850 },
+      { name: 'Hospital Prado Valadares', lng: -40.090, lat: -13.862 },
+    ];
+    pois.forEach(poi => {
+      const el = document.createElement('div');
+      el.style.cssText = 'width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid rgba(255,255,255,.5);box-shadow:0 1px 4px rgba(0,0,0,.3);';
+      new mapboxgl.Marker({ element: el }).setLngLat([poi.lng, poi.lat]).addTo(map);
+    });
+
+    // Style switcher
+    const styles = {
+      '3d': { style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json', pitch: 55 },
+      '2d': { style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json', pitch: 0 },
+      'satellite': { style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json', pitch: 0 },
+    };
+
+    container.querySelectorAll('.map-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        container.querySelectorAll('.map-view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const view = btn.dataset.view;
+        const s = styles[view];
+        const currentStyle = map.getStyle().name;
+        const newStyleUrl = s.style;
+        if (map.getStyle().metadata?.['mapbox:origin'] !== newStyleUrl) {
+          map.setStyle(newStyleUrl);
+        }
+        map.easeTo({ pitch: s.pitch, duration: 800 });
+        // Re-add marker after style change
+        map.once('style.load', () => {
+          new mapboxgl.Marker({ element: markerEl.cloneNode(true) }).setLngLat([LNG, LAT]).addTo(map);
+        });
+      });
+    });
+  }
+
+  // Init map when section is in view (lazy)
+  const mapObs = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { initMap(); mapObs.disconnect(); }
+  }, { rootMargin: '200px' });
+  const mc = document.getElementById('mapContainer');
+  if (mc) mapObs.observe(mc);
+})();
+</script>
+
+</body>
+</html>

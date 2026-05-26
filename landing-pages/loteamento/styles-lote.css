@@ -1,0 +1,521 @@
+/* ──────────────────────────────────────────────────────────────────
+   Loteamento — Sections specific to land subdivision context
+   Extends the Casa Jardim editorial register for terrain products.
+   ────────────────────────────────────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════════════
+   WHITE-LABEL OVERRIDES — Terraviva Urbanismo (demo brand)
+   In production these come from the CMS tenant config.
+   ═════════════════════════════════════════════════════════════════ */
+:root {
+  --wl-accent: #0DFF99;           /* inherits Housemap mint for demo */
+  --wl-accent-deep: #07995B;
+  --wl-logo-height: 52px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK: MAPA DE QUADRAS (replaces Plantas)
+   Interactive lot grid with status colors
+   ═════════════════════════════════════════════════════════════════ */
+.quadras {
+  background: var(--casa-ink);
+  color: #F0EDE5;
+}
+.quadras .eyebrow { color: rgba(240, 237, 229, 0.66); }
+.quadras h2 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #F0EDE5;
+  margin-top: 24px;
+}
+.quadras h2 em { font-style: italic; font-weight: 300; }
+
+.quadras__head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+.quadras__head p {
+  font: 300 18px/30px 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.78);
+  max-width: 48ch;
+  justify-self: end;
+}
+
+/* Legend strip */
+.quadras__legend {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(240, 237, 229, 0.12);
+}
+.quadras__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px/1 'Nunito Sans', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 237, 229, 0.6);
+}
+.quadras__legend-dot {
+  width: 12px; height: 12px;
+}
+.quadras__legend-dot.disponivel { background: var(--casa-mint); }
+.quadras__legend-dot.reservado  { background: #F2B842; }
+.quadras__legend-dot.vendido    { background: rgba(240, 237, 229, 0.15); }
+
+/* Grid of lots */
+.quadras__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.quadras__map {
+  background: rgba(240, 237, 229, 0.04);
+  border: 1px solid rgba(240, 237, 229, 0.1);
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+}
+.quadras__map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.quadras__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.quadras__detail h3 {
+  font: 800 40px/0.95 'Nunito Sans', sans-serif;
+  letter-spacing: -0.025em;
+  color: #F0EDE5;
+}
+
+.quadras__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  border-top: 1px solid rgba(240, 237, 229, 0.16);
+  padding-top: 32px;
+}
+.quadras__stat-num {
+  font: 300 36px/1 'Nunito Sans', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--casa-mint);
+}
+.quadras__stat-label {
+  font: 700 11px/14px 'Nunito Sans', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240, 237, 229, 0.66);
+  margin-top: 8px;
+}
+
+.quadras__lot-list {
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+.quadras__lot-list li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px dashed rgba(240, 237, 229, 0.12);
+  font: 400 15px/1.4 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.85);
+}
+.quadras__lot-num {
+  font: 300 20px/1 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.4);
+  letter-spacing: -0.02em;
+}
+.quadras__lot-size {
+  font: 400 14px/1 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.5);
+}
+.quadras__lot-status {
+  font: 700 10px/1 'Nunito Sans', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+}
+.quadras__lot-status.disponivel {
+  background: rgba(13, 255, 153, 0.12);
+  color: var(--casa-mint);
+}
+.quadras__lot-status.reservado {
+  background: rgba(242, 184, 66, 0.12);
+  color: #F2B842;
+}
+.quadras__lot-status.vendido {
+  background: rgba(240, 237, 229, 0.06);
+  color: rgba(240, 237, 229, 0.3);
+}
+
+/* Quadra selector tabs */
+.quadras__tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid rgba(240, 237, 229, 0.12);
+  margin-bottom: 56px;
+}
+.quadras__tab {
+  background: transparent;
+  border: 0;
+  color: rgba(240, 237, 229, 0.5);
+  font: 700 12px/1 'Nunito Sans', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 24px 32px;
+  cursor: pointer;
+  position: relative;
+  transition: color .25s ease;
+}
+.quadras__tab[aria-selected="true"] {
+  color: var(--casa-mint);
+}
+.quadras__tab[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--casa-mint);
+}
+.quadras__tab:hover { color: rgba(240, 237, 229, 0.85); }
+
+@media (max-width: 900px) {
+  .quadras__head { grid-template-columns: 1fr; gap: 24px; }
+  .quadras__head p { justify-self: start; }
+  .quadras__grid { grid-template-columns: 1fr; gap: 48px; }
+  .quadras__legend { flex-wrap: wrap; gap: 16px; }
+  .quadras__tabs { overflow-x: auto; scrollbar-width: none; }
+  .quadras__tabs::-webkit-scrollbar { display: none; }
+  .quadras__tab { white-space: nowrap; padding: 20px 20px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK: INFRAESTRUTURA (replaces Tour/Amenities)
+   ═════════════════════════════════════════════════════════════════ */
+.infra {
+  background: var(--casa-paper);
+}
+.infra__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 96px;
+  align-items: end;
+  padding-bottom: 80px;
+}
+.infra__head h2 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.infra__head h2 em { font-style: italic; font-weight: 300; }
+.infra__head p {
+  font: 400 17px/28px 'Nunito Sans', sans-serif;
+  color: var(--casa-muted);
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+
+.infra__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--casa-line);
+}
+.infra__item {
+  padding: 40px 32px 40px 0;
+  border-bottom: 1px solid var(--casa-line);
+  border-right: 1px solid var(--casa-line);
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.infra__item:nth-child(3n) { border-right: 0; padding-right: 0; }
+.infra__item:nth-child(3n+1) { padding-left: 0; }
+.infra__item:nth-child(3n+2) { padding-left: 32px; }
+.infra__item:nth-child(3n) { padding-left: 32px; }
+
+.infra__icon {
+  width: 48px; height: 48px;
+  border: 1px solid var(--casa-line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--casa-mint-deep);
+}
+.infra__icon svg { width: 22px; height: 22px; }
+.infra__title {
+  font: 700 17px/22px 'Nunito Sans', sans-serif;
+  letter-spacing: -0.005em;
+  color: var(--casa-ink);
+}
+.infra__desc {
+  font: 400 14px/22px 'Nunito Sans', sans-serif;
+  color: var(--casa-muted);
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .infra__head { grid-template-columns: 1fr; gap: 32px; }
+  .infra__grid { grid-template-columns: 1fr; }
+  .infra__item, .infra__item:nth-child(3n), .infra__item:nth-child(3n+1), .infra__item:nth-child(3n+2) {
+    border-right: 0; padding-left: 0; padding-right: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK: REGRAS DE USO (land use rules)
+   ═════════════════════════════════════════════════════════════════ */
+.regras {
+  background: var(--casa-ink);
+  color: #F0EDE5;
+}
+.regras__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.regras__lead .eyebrow { color: rgba(240, 237, 229, 0.66); }
+.regras__lead h2 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #F0EDE5;
+  margin: 24px 0 32px;
+}
+.regras__lead h2 em { font-style: italic; font-weight: 300; }
+.regras__lead p {
+  font: 300 18px/30px 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.74);
+  max-width: 42ch;
+}
+
+.regras__list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(240, 237, 229, 0.16);
+}
+.regras__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(240, 237, 229, 0.1);
+  align-items: baseline;
+}
+.regras__item-label {
+  font: 600 16px/1.4 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.85);
+}
+.regras__item-label em {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(240, 237, 229, 0.45);
+  margin-top: 4px;
+}
+.regras__item-value {
+  font: 700 22px/1 'Nunito Sans', sans-serif;
+  color: var(--casa-mint);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 900px) {
+  .regras__grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK: CRONOGRAMA (delivery timeline)
+   ═════════════════════════════════════════════════════════════════ */
+.cronograma__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--casa-line);
+}
+.cronograma__phase {
+  padding: 40px 24px;
+  border-right: 1px solid var(--casa-line);
+  border-bottom: 1px solid var(--casa-line);
+  position: relative;
+}
+.cronograma__phase:last-child { border-right: 0; }
+.cronograma__phase-bar {
+  height: 4px;
+  background: var(--casa-line);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.cronograma__phase-bar-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--casa-mint);
+  transition: width .5s ease;
+}
+.cronograma__phase-name {
+  font: 700 14px/1.3 'Nunito Sans', sans-serif;
+  color: var(--casa-ink);
+  margin-bottom: 8px;
+}
+.cronograma__phase-date {
+  font: 400 13px/1 'Nunito Sans', sans-serif;
+  color: var(--casa-muted);
+  margin-bottom: 16px;
+}
+.cronograma__phase-pct {
+  font: 800 32px/1 'Nunito Sans', sans-serif;
+  color: var(--casa-mint-deep);
+  letter-spacing: -0.02em;
+}
+.cronograma__phase.done .cronograma__phase-pct { color: var(--casa-mint-deep); }
+
+@media (max-width: 768px) {
+  .cronograma__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .cronograma__grid { grid-template-columns: 1fr; }
+  .cronograma__phase { border-right: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CTA override — loteamento uses "Escolher meu lote" + no form
+   ═════════════════════════════════════════════════════════════════ */
+.cta-lote {
+  position: relative;
+  background: var(--casa-ink);
+  padding: 144px 0;
+  overflow: hidden;
+}
+.cta-lote__bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=80') center/cover;
+  filter: brightness(0.35) saturate(0.7);
+}
+.cta-lote__inner {
+  position: relative;
+  max-width: var(--casa-max);
+  margin: 0 auto;
+  padding: 0 var(--casa-gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 40px;
+  color: #F5F1EA;
+}
+.cta-lote__inner .eyebrow { color: rgba(245, 241, 234, 0.6); }
+.cta-lote__inner h2 {
+  font: 800 clamp(48px, 7vw, 120px)/0.94 'Nunito Sans', sans-serif;
+  letter-spacing: -0.04em;
+  color: #F5F1EA;
+  max-width: 900px;
+}
+.cta-lote__inner h2 em { font-style: italic; font-weight: 300; }
+.cta-lote__inner p {
+  font: 300 20px/32px 'Nunito Sans', sans-serif;
+  color: rgba(245, 241, 234, 0.78);
+  max-width: 52ch;
+}
+.cta-lote__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--casa-mint);
+  color: var(--casa-ink);
+  border: 0;
+  padding: 24px 48px;
+  font: 800 14px/1 'Nunito Sans', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .25s ease, transform .15s ease;
+}
+.cta-lote__btn:hover { background: var(--hm-green-400); transform: translateY(-2px); }
+.cta-lote__btn svg { width: 20px; height: 20px; }
+.cta-lote__sub {
+  font: 700 12px/1 'Nunito Sans', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 234, 0.5);
+}
+.cta-lote__sub a { color: var(--casa-mint); text-decoration: none; }
+
+@media (max-width: 900px) {
+  .cta-lote { padding: 96px 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STICKY MOBILE BAR
+   ═════════════════════════════════════════════════════════════════ */
+.sticky-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 40;
+  background: rgba(31, 33, 31, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 12px var(--casa-gutter-sm);
+  border-top: 1px solid rgba(240, 237, 229, 0.1);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sticky-bar.visible { display: flex; }
+.sticky-bar__info {
+  flex: 1;
+  min-width: 0;
+}
+.sticky-bar__name {
+  font: 700 14px/1 'Nunito Sans', sans-serif;
+  color: #F0EDE5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-bar__price {
+  font: 400 12px/1 'Nunito Sans', sans-serif;
+  color: rgba(240, 237, 229, 0.6);
+  margin-top: 4px;
+}
+.sticky-bar__btn {
+  flex-shrink: 0;
+  background: var(--casa-mint);
+  color: var(--casa-ink);
+  border: 0;
+  padding: 14px 24px;
+  font: 800 12px/1 'Nunito Sans', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .sticky-bar.visible { display: flex; }
+}
+@media (min-width: 769px) {
+  .sticky-bar { display: none !important; }
+}
